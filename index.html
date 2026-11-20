@@ -1,0 +1,1633 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portada ammly · v1</title>
+<script>document.documentElement.classList.add('loading')</script>
+<link href="fonts/inter-tight.local.css" rel="stylesheet">
+<style>
+/* v1: retícula suiza a la vista, una sola familia, sin radios ni sombras. Paleta verde de ammly. */
+:root{
+  --ink:#0f2e21; --green:#00bf6f; --green-deep:#08794a; --mint:#adebd1; --paper:#f7f5f3; --muted:#6b787f;
+  --line:#ecebe8;
+  --line-inv:#24433a;
+  --font:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --pad:16px; --cols:4;
+  --col:calc((100vw - var(--pad)*2)/var(--cols));
+  --xs:12px; --sm:15px;
+  --lg:clamp(1.5rem,2.6vw,2.4rem);
+  --xl:clamp(2.2rem,4.2vw,3.6rem);
+  --xxl:clamp(3.4rem,10.5vw,9.5rem);
+}
+@media(min-width:900px){:root{--cols:8}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:var(--sm);line-height:1.35;letter-spacing:-.01em;color:var(--ink);background:var(--paper);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* líneas verticales de la retícula, fijas detrás de todo */
+.lines{position:fixed;inset:-12vh -14vw;transform:skewX(14deg);z-index:0;pointer-events:none;display:grid;grid-template-columns:repeat(var(--cols),1fr)}
+.lines i{border-left:1px solid var(--line)}
+.lines i:last-child{border-right:1px solid var(--line)}
+main,header,footer{position:relative;z-index:1}
+
+.g{display:grid;grid-template-columns:repeat(var(--cols),1fr);padding-inline:var(--pad)}
+.g > *{min-width:0}
+.c-all{grid-column:1/-1}
+.c-a{grid-column:1/-1}.c-b{grid-column:1/-1}.c-wide{grid-column:1/-1}
+@media(min-width:900px){
+  .c-a{grid-column:2/5}      /* columna de etiquetas */
+  .c-b{grid-column:5/9}      /* columna de contenido */
+  .c-wide{grid-column:2/9}
+}
+/* título de sección: mismo cuerpo que la frase de al lado, en verde, sin marca */
+.lbl{font-size:var(--lg);line-height:1.08;font-weight:400;letter-spacing:-.03em;color:var(--green-deep)}
+.say{font-weight:400;font-size:var(--lg);line-height:1.08;letter-spacing:-.03em}
+.big{font-size:var(--xl);line-height:1;letter-spacing:-.03em;font-weight:400}
+.huge{font-size:var(--xxl);line-height:.88;letter-spacing:-.05em;font-weight:400;text-transform:uppercase}
+.rule{border-top:1px solid currentColor}
+section{padding-block:clamp(56px,6.5vw,104px)}
+
+/* pantalla de carga: solo existe con JavaScript (clase «loading» en <html>); sin él, la página se ve directamente */
+.pre{display:none}
+.loading{overflow:hidden}
+.loading .pre{display:block;position:fixed;inset:0;z-index:30;overflow:hidden;background:#0f2e21;color:#f7f5f3}
+.pre-in{position:absolute;inset:0;visibility:hidden}
+.pre.ready .pre-in{visibility:visible}
+.pre-bar{position:absolute;inset:0 0 auto 0;height:3px;background:var(--green);transform:scaleX(0);transform-origin:0 50%}
+/* fondo: las mismas líneas diagonales de la página, deslizándose despacio */
+.loading .pre::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(76deg,#1d3f31 0 1px,transparent 1px 15.5vw);animation:preLines 6s linear infinite}
+@keyframes preLines{to{background-position:15.98vw 0}}
+/* arriba: las tres cosas que hace ammly, que van pasando una a una mientras carga */
+.pre-say{position:absolute;top:clamp(20px,3.4vw,48px);left:var(--pad);right:var(--pad);height:1.06em;overflow:hidden;font-size:clamp(2.2rem,6.4vw,6.4rem);line-height:1.06;letter-spacing:-.045em;color:#f7f5f3}
+.pre-say span{display:block;animation:preSay 3s cubic-bezier(.7,0,.2,1) both}
+.pre-say b{display:block;font-weight:400;white-space:nowrap}
+.pre-say b:nth-child(2){color:var(--mint)}
+.pre-say b:nth-child(3){color:var(--green)}
+@keyframes preSay{0%{transform:translateY(100%)}9%,30%{transform:translateY(0)}40%,63%{transform:translateY(-33.333%)}73%,100%{transform:translateY(-66.666%)}}
+@media(prefers-reduced-motion:reduce){.loading .pre::before,.pre-say span{animation:none}}
+/* abajo: la marca a la izquierda y el porcentaje a la derecha, apoyados en la misma línea */
+.pre-row{position:absolute;inset:auto var(--pad) clamp(14px,2vw,30px) var(--pad);display:flex;justify-content:space-between;align-items:baseline;gap:3vw}
+.pre-word{margin:0 0 0 -.03em;font-weight:900;font-size:clamp(3rem,8.5vw,8.5rem);line-height:1;letter-spacing:-.065em;white-space:nowrap}
+/* porcentaje: tres rodillos de cifras que giran como un cuentakilómetros; los ceros de delante quedan apagados */
+.pre-n{display:flex;align-items:flex-start;font-size:clamp(2.2rem,6vw,6rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pre-n .d{display:block;height:1em;overflow:hidden;transition:opacity .4s;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.pre-n .d.off{opacity:.22}
+.pre-n i{display:block;font-style:normal;will-change:transform}
+.pre-n b{display:block;height:1em;font-weight:400}
+.pre-n em{font-style:normal;font-size:.32em;line-height:1;margin:.25em 0 0 .25em;color:var(--green)}
+
+/* aviso de boceto */
+.v0{position:relative;z-index:2;background:var(--ink);color:var(--paper);font-size:var(--xs);padding:6px var(--pad);text-align:center}
+[hidden]{display:none!important}
+.ph{display:grid;place-items:center;min-height:200px;padding:24px;border:1px dashed currentColor;font-size:var(--xs);text-align:center}
+
+/* marca gigante, cortada por arriba */
+header{padding-top:64px}
+.word{display:block;font-weight:900;font-size:32vw;line-height:1;letter-spacing:-.065em;margin:-.13em 0 .06em -.03em;white-space:nowrap;user-select:none}
+
+/* navegación sobre la retícula */
+/* barra sin fondo: el texto invierte lo que tiene debajo, así se lee igual sobre papel, menta o verde oscuro */
+.nav{position:fixed;inset:0 0 auto 0;z-index:6;display:flex;align-items:center;gap:clamp(12px,2vw,28px);height:64px;padding:0 calc(var(--pad) + 13.5rem) 0 var(--pad);color:#f7f5f3;mix-blend-mode:difference;pointer-events:none}
+.nav a{pointer-events:auto;font-size:1rem;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:inherit}
+/* la marca de la barra es el «ammly» gigante una vez encogido: mismas proporciones, y oculta hasta que llega */
+.nav .mark{margin-right:auto;font-size:1.7rem;font-weight:900;line-height:1;letter-spacing:-.065em}
+.fx .nav .mark{opacity:0}
+.fx .nav.has-mark .mark{opacity:1}
+.nav-links{display:none;align-items:center;gap:clamp(16px,2.2vw,32px)}
+@media(min-width:900px){.nav-links{display:flex}}
+/* al pasar, el texto sube y entra su copia desde abajo */
+.nav a:has(> span[data-t]){display:block;overflow:hidden;padding-block:8px}
+.nav span[data-t]{position:relative;display:block;transition:translate .45s cubic-bezier(.2,.8,.2,1),padding .35s cubic-bezier(.2,.8,.2,1)}
+.nav span[data-t]::after{content:attr(data-t);position:absolute;right:0;top:calc(100% + 16px);white-space:nowrap}
+.nav a:hover > span[data-t],.nav a:focus-visible > span[data-t]{translate:0 calc(-100% - 16px)}
+/* la sección que se está viendo lleva un cuadrado delante */
+.nav .opt span[data-t]::before{content:'';position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3px;background:currentColor;scale:0;transition:scale .35s cubic-bezier(.2,.8,.2,1)}
+.nav .opt.is-on span[data-t]{padding-left:14px}
+.nav .opt.is-on span[data-t]::before{scale:1}
+@media(max-width:479px){.nav .in{display:none!important}}
+.nav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* cristal esmerilado detrás de la barra: desenfoca lo que pasa por debajo. Va en su propia capa porque el
+   desenfoque y la inversión del texto no pueden convivir en el mismo elemento. */
+.nav-glass{position:fixed;inset:0 0 auto 0;height:64px;z-index:3;pointer-events:none;background:rgb(255 255 255/.07);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid rgb(127 127 127/.22);transition:opacity .4s}
+.fx .nav-glass{opacity:0}
+.fx .nav-glass.on{opacity:1}
+/* la llamada va aparte, fuera de la inversión, para conservar su verde */
+.nav-cta{position:fixed!important;top:10px;right:var(--pad);z-index:6;display:flex;align-items:center;gap:12px;height:44px;padding:0 18px;background:var(--green);color:#0f2e21;font-size:1rem;font-weight:500;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.nav-cta::after{content:'';width:8px;height:8px;border-top:1.5px solid;border-right:1.5px solid;rotate:45deg;transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.nav-cta:hover::after{translate:4px 0}
+.nav-cta:focus-visible{outline:2px solid var(--green-deep);outline-offset:3px}
+/* la marca gigante queda por encima del contenido mientras se encoge hacia la esquina */
+.fx header{z-index:4;pointer-events:none}
+.fx header .word{transform-origin:0 0;pointer-events:auto}
+
+/* cabecera */
+.hero{padding-block:clamp(72px,10vw,150px) 0}
+.hero .c-a{margin-bottom:32px}
+h1{font-size:clamp(2.3rem,5.4vw,5rem);line-height:.95;letter-spacing:-.045em;font-weight:400}
+.hero .lead{margin-top:24px;max-width:30rem;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.25;letter-spacing:-.02em}
+
+/* formulario: campos de línea, botón macizo */
+.form{margin-top:40px;max-width:34rem;display:grid;gap:0}
+.form label{display:block;border-top:1px solid var(--ink)}
+.form label:last-of-type{border-bottom:1px solid var(--ink)}
+.field{width:100%;height:56px;padding:0;border:0;border-radius:0;background:transparent;font:inherit;font-size:1.15rem;letter-spacing:-.02em;color:inherit;appearance:none}
+select.field{cursor:pointer;background:linear-gradient(currentColor,currentColor) right 4px center/9px 1px no-repeat,linear-gradient(currentColor,currentColor) right 8px center/1px 9px no-repeat}
+.field::placeholder{color:var(--muted)}
+.btn{margin-top:16px;height:60px;padding:0 20px;border:0;border-radius:0;display:flex;align-items:center;justify-content:space-between;font:500 1.15rem var(--font);letter-spacing:-.02em;cursor:pointer;background:var(--green);color:#0f2e21}
+.btn::after{content:'';width:10px;height:10px;border-top:1.5px solid;border-right:1.5px solid;rotate:45deg;transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.btn:hover::after{translate:6px 0}
+/* relleno que se abre en círculo desde el punto por el que entra el puntero (--mx, --my los pone el script) */
+:is(.btn,.nav-cta,.seg button,.demo-acts button,.demo-acts a){position:relative;isolation:isolate;overflow:hidden;transition:color .35s}
+:is(.btn,.nav-cta,.seg button,.demo-acts button,.demo-acts a)::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--fill,var(--mint));clip-path:circle(0 at var(--mx,50%) var(--my,50%));transition:clip-path .65s cubic-bezier(.2,.8,.2,1)}
+:is(.btn,.nav-cta,.seg button,.demo-acts button,.demo-acts a):hover{color:var(--on,#0f2e21)}
+:is(.btn,.nav-cta,.seg button,.demo-acts button,.demo-acts a):hover::before{clip-path:circle(150% at var(--mx,50%) var(--my,50%))}
+.hint{margin-top:12px;font-size:var(--xs);color:var(--muted)}
+/* lista de espera: estados del formulario */
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.captcha{margin-top:16px}
+.form.is-busy .btn{opacity:.6;pointer-events:none}
+.form.is-done .btn{background:var(--ink);color:var(--paper);pointer-events:none}
+.form.is-done .btn::after{width:14px;height:7px;border:0;border-left:1.5px solid;border-bottom:1.5px solid;rotate:-45deg;translate:0 -2px}
+.hint.ok{color:var(--green-deep);font-size:var(--sm);font-weight:500}
+.hint.bad{color:#b3392a;font-size:var(--sm);font-weight:500}
+.inv .hint.bad{color:#ff9d85}
+.field:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--green-deep);outline-offset:3px}
+
+/* capturas reales, a sangre de retícula */
+.shot{margin-top:clamp(36px,5vw,72px)}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--ink)}
+.shot figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:10px;font-size:var(--xs);font-weight:500}
+@media(max-width:899px){.shot.crop{overflow:hidden}.shot.crop img{width:170%;max-width:none}}
+
+/* acortador de demostración: una ventana del panel que se puede usar */
+.demo{margin-top:clamp(36px,5vw,72px);border:1px solid var(--ink);background:#fefdfb}
+.demo-bar{display:flex;justify-content:space-between;gap:16px;padding:10px 16px;border-bottom:1px solid var(--ink);font-size:var(--xs);font-weight:500}
+.demo-body{display:grid}
+.demo-main,.demo-side{padding:clamp(20px,3vw,40px);min-width:0}
+.demo-side{border-top:1px solid var(--ink)}
+@media(min-width:900px){.demo-body{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.demo-side{border-top:0;border-left:1px solid var(--ink)}}
+.demo-t{font-size:var(--lg);line-height:1.08;letter-spacing:-.03em;font-weight:400}
+.demo-form{margin-top:24px;display:grid;gap:12px}
+@media(min-width:560px){.demo-form{grid-template-columns:minmax(0,1fr) 11rem}}
+.demo-form .field{height:60px;border-bottom:1px solid var(--ink)}
+.demo-form .btn{margin-top:0}
+.demo-msg{margin-top:12px;min-height:1.4em;font-size:var(--sm);color:var(--muted)}
+.demo-msg.bad{color:#a4341f}
+.demo-list{margin-top:20px}
+.demo-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding-block:14px;border-top:1px solid var(--line)}
+.demo-list li:first-child{border-top-color:var(--ink)}
+.demo-list div{grid-row:span 2;min-width:0}
+.demo-list b{display:block;font-size:1.15rem;font-weight:500;letter-spacing:-.02em;color:var(--green-deep);overflow-wrap:anywhere}
+.demo-list span{display:block;font-size:var(--sm);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo-list em{font-style:normal;font-size:1.5rem;letter-spacing:-.03em;text-align:right;font-variant-numeric:tabular-nums}
+.demo-list small{font-size:var(--xs);color:var(--muted);text-align:right}
+.demo-list .new{background:color-mix(in oklch,var(--mint) 35%,#fefdfb);margin-inline:-12px;padding-inline:12px}
+.demo-acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.demo-acts button,.demo-acts a{height:40px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:0;background:transparent;font:500 var(--sm) var(--font);letter-spacing:-.01em;color:var(--ink);text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.demo-acts .go{background:var(--ink);color:#fefdfb}
+.demo-k{font-size:var(--sm);color:var(--muted)}
+.demo-n{font-size:var(--xxl);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-top:8px}
+.demo-chart{display:block;width:100%;height:clamp(140px,18vw,220px);margin-top:16px;overflow:visible}
+.demo-chart .area{fill:none}
+.demo-plot{position:relative;margin-top:16px}
+.demo-plot .demo-chart{margin-top:0;position:relative}
+.stats-plot .demo-chart{position:relative}
+/* la trama se recorta con la forma de la curva (el script pone el clip-path) */
+.dots{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,var(--green-deep) 1.15px,transparent 1.7px) 0 0/9px 9px;-webkit-mask-image:linear-gradient(#000 10%,transparent 96%);mask-image:linear-gradient(#000 10%,transparent 96%)}
+.demo-chart .line{fill:none;stroke:var(--green-deep);stroke-width:2;vector-effect:non-scaling-stroke}
+.demo-chart .now{fill:var(--green)}
+.demo-x{display:flex;justify-content:space-between;margin-top:8px;font-size:var(--xs);color:var(--muted)}
+
+/* estadísticas de demostración */
+.stats-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:16px}
+.stats-delta{margin-top:10px;font-size:var(--sm);font-weight:500;color:var(--green-deep);min-height:1.4em}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{height:40px;padding:0 14px;border:0;border-radius:0;background:transparent;font:500 var(--sm) var(--font);letter-spacing:-.01em;color:var(--ink);cursor:pointer;transition:color .35s}
+.seg button + button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fefdfb}
+.seg button:focus-visible,.stats-plot:focus-visible,.stats-bars button:focus-visible{outline:2px solid var(--green-deep);outline-offset:3px}
+.stats-plot{position:relative;margin-top:20px;cursor:crosshair;touch-action:pan-y}
+.stats-plot .demo-chart{margin-top:0;height:clamp(180px,22vw,280px)}
+.stats-rule,.stats-dot,.stats-tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .15s}
+.stats-plot.on .stats-rule,.stats-plot.on .stats-dot,.stats-plot.on .stats-tip{opacity:1}
+.stats-rule{top:0;bottom:0;width:1px;background:var(--ink)}
+.stats-dot{width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--green)}
+.stats-tip{top:0;margin:0;padding:8px 10px;background:var(--ink);color:#fefdfb;font-size:var(--xs);font-weight:500;white-space:nowrap;translate:10px 0}
+.stats-tip.left{translate:calc(-100% - 10px) 0}
+.stats-tip b{display:block;font-size:1.15rem;font-weight:500;letter-spacing:-.02em}
+.stats-bars{margin-top:24px}
+.stats-bars button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:14px;align-items:baseline;width:100%;padding:14px 0 12px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;font:inherit;letter-spacing:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:opacity .2s}
+.stats-bars li:first-child button{border-top-color:var(--ink)}
+.stats-bars b{font-weight:500;font-size:1.1rem;letter-spacing:-.02em}
+.stats-bars em{font-style:normal;font-variant-numeric:tabular-nums}
+.stats-bars small{font-size:var(--xs);color:var(--muted);min-width:4.5em;text-align:right;font-variant-numeric:tabular-nums}
+.stats-bars i{grid-column:1/-1;display:block;height:6px;margin-top:8px;background:var(--line)}
+.stats-bars i::before{content:'';display:block;height:100%;width:var(--w,0%);background:var(--green-deep);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.stats-bars.filtered button[aria-pressed=false]{opacity:.38}
+.stats-bars button[aria-pressed=true] i::before{background:var(--green)}
+
+/* movimiento de los dos paneles de demostración */
+@keyframes rowIn{from{opacity:0;translate:0 14px}}
+.stats-bars li.in{animation:rowIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+.stats-rule,.stats-dot,.stats-tip{transition:opacity .15s,left .18s cubic-bezier(.2,.8,.2,1),top .18s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.stats-bars li.in{animation:none}.stats-rule,.stats-dot,.stats-tip{transition:none}}
+
+/* cinta de texto que corre sola y acelera con el scroll */
+.marquee{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--ink);background:var(--paper);padding-block:clamp(14px,2vw,26px)}
+.marquee-track{display:flex;align-items:center;width:max-content;will-change:transform}
+.marquee span{font-size:clamp(2.6rem,7.5vw,7rem);line-height:1;letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap}
+.marquee{--band:var(--paper)}
+.marquee span:nth-of-type(even){color:var(--band);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.marquee i{flex:none;width:.5em;height:.5em;margin-inline:.9em;font-size:clamp(1.4rem,3vw,2.6rem);background:var(--green)}
+.marquee-green{--band:var(--green);background:var(--green)}
+.marquee-green i{background:var(--ink)}
+html:not(.fx) .marquee-track{animation:none}
+/* paneles que se inclinan un poco hacia el puntero */
+.fx .demo,.fx .plans-card{will-change:transform}
+.fx #navegador .huge em{display:inline-block}
+.fx .huge .ch{display:inline-block;will-change:transform}
+
+/* el enlace */
+.url{font-size:clamp(2rem,8.6vw,8.4rem);line-height:.9;letter-spacing:-.055em;overflow-wrap:anywhere}
+.url span{color:var(--green-deep)}
+.dest{margin-top:24px;font-size:var(--sm)}
+.dest li{padding-block:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--muted)}
+.dest li.now{color:var(--ink);font-weight:500;border-top-color:var(--ink)}
+.dest li.was span{text-decoration:line-through}
+.dest li.next{opacity:.25}
+.dest li{transition:color .3s,opacity .3s,border-color .3s}
+.dest small::before{content:'después'}
+.dest .was small::before{content:'antes'}
+.dest .now small::before{content:'ahora'}
+.dest small{font-size:var(--xs)}
+
+/* un enlace, muchos destinos: el mismo enlace en tres sitios y un selector que cambia a dónde llevan */
+.swap{margin-top:clamp(28px,4vw,56px)}
+.swap-pick{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:20px}
+.swap-k{font-size:var(--lg);line-height:1.08;letter-spacing:-.03em}
+.swap .seg{flex-wrap:wrap;background:#fefdfb}
+.swap .seg button{height:52px;padding:0 20px;font-size:1.05rem}
+.swap-rows li{display:grid;gap:4px 24px;padding-block:20px;border-top:1px solid var(--ink)}
+.swap-rows li:last-child{border-bottom:1px solid var(--ink)}
+@media(min-width:900px){.swap-rows li{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);align-items:baseline}}
+.swap-rows small{font-size:var(--sm);color:var(--muted)}
+.swap-rows b{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;color:var(--green-deep)}
+.swap-rows span{font-size:var(--sm);color:var(--muted)}
+.swap-rows em{display:inline-block;margin-left:6px;font-style:normal;font-size:var(--lg);line-height:1.08;letter-spacing:-.03em;color:var(--ink);overflow-wrap:anywhere}
+
+/* públicos */
+.rows li{display:grid;grid-template-columns:subgrid;grid-column:1/-1;padding-block:28px;border-top:1px solid var(--ink);row-gap:10px}
+.rows li:last-child{border-bottom:1px solid var(--ink)}
+.rows .n{grid-column:1/-1;font-size:var(--xs);font-weight:500}
+.rows h3{grid-column:1/-1}
+.rows p{grid-column:1/-1;max-width:34rem;font-size:1.1rem;line-height:1.25;letter-spacing:-.02em}
+.rows p small{display:block;margin-top:8px;font-size:var(--sm);color:var(--muted)}
+@media(min-width:900px){.rows .n{grid-column:1}.rows h3{grid-column:2/5}.rows p{grid-column:5/9}}
+
+/* fotos de fondo de «Para quién», en dos tintas: verde oscuro en las sombras y menta en las luces.
+   Solo se ven cuando la sección va fijada a pantalla completa. */
+.quien-bgs{display:none}
+.pin-on .quien-bgs{display:block;position:absolute;inset:0;z-index:0;overflow:hidden;isolation:isolate;background:#0f2e21}
+.quien-bgs .qb{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#0f2e21}
+.quien-bgs img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:screen;opacity:.85}
+.quien-bgs::before{content:'';position:absolute;inset:0;z-index:1;background:#adebd1;mix-blend-mode:multiply}
+/* velo para que el titular se lea: más denso a la izquierda y abajo, donde va el texto */
+.quien-bgs::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgb(15 46 33/.88),rgb(15 46 33/.5) 55%,rgb(15 46 33/.3)),linear-gradient(0deg,rgb(15 46 33/.75),transparent 45%)}
+/* con WebGL, las fotos las pinta el lienzo (con el agua) y las capas de imagen se retiran */
+.quien-bgs canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.quien-bgs.gl .qb,.quien-bgs.gl::before{display:none}
+#para-quien.pin-on{position:relative;--paper:#0f2e21;--ink:#f7f5f3;--muted:#adebd1;--green-deep:#00bf6f;--line:#2b463b;color:var(--ink)}
+.pin-on > .g{position:relative;z-index:1}
+/* fijada: ocupa la pantalla entera y pasa una fila cada vez, a tamaño gigante */
+#para-quien.pin-on{padding-block:0}
+.pin-on > .g{height:100vh;height:100svh;grid-template-rows:auto 1fr;align-content:stretch;padding-block:clamp(24px,4vh,48px) 0}
+.pin-on > .g > .lbl,.pin-on > .g > h2{margin-bottom:clamp(20px,3vh,40px)!important}
+.pin-on .rows{overflow:hidden;grid-template-rows:1fr;min-height:0}
+.pin-on .rows li{grid-row:1;border:0;border-top:1px solid var(--ink);padding-block:clamp(20px,3vh,36px) clamp(28px,5vh,64px);grid-template-rows:auto 1fr auto;background:transparent}
+.pin-on .rows li:last-child{border-bottom:0}
+.pin-on .rows .n{font-size:var(--lg);font-weight:400;letter-spacing:-.03em;color:var(--green-deep);grid-column:1/-1;grid-row:1}
+.pin-on .rows h3{grid-column:1/-1;grid-row:2;align-self:center;font-size:clamp(4rem,min(13.5vw,24vh),15rem);line-height:.86;letter-spacing:-.055em;text-transform:uppercase}
+.pin-on .rows p{grid-row:3;font-size:var(--lg);line-height:1.08;letter-spacing:-.03em}
+.pin-on .rows p small{margin-top:16px;font-size:1.1rem;line-height:1.25;letter-spacing:-.02em}
+
+/* tramos en oscuro */
+.inv{--paper:#0f2e21;--ink:#f7f5f3;--muted:#adebd1;--green-deep:#00bf6f;--line:#19392c;color:var(--ink)}
+.t-mint{--paper:#cae8dc;--line:#c0dfd2}
+[data-bg]{position:relative;background:var(--paper)}
+[data-bg]::before{content:'';position:absolute;inset:0 var(--pad);pointer-events:none;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px var(--col))}
+[data-bg] > *{position:relative}
+/* con efectos, el fondo lo pinta el body y cambia de un tramo a otro */
+/* las líneas diagonales del fondo, repetidas dentro del tramo (fijas a la ventana, como las de fuera) */
+.fx [data-bg]::before{inset:0;background:repeating-linear-gradient(76deg,var(--line) 0 1px,transparent 1px calc(124.2vw/var(--cols))) fixed}
+.inv .huge em{font-style:normal;color:var(--green)}
+.vs{margin-top:clamp(36px,5vw,72px);row-gap:40px}
+.vs h3{font-size:var(--xs);font-weight:500;padding-top:10px;border-top:1px solid currentColor}
+.vs .big{margin-top:16px}
+.vs ul{margin-top:20px}
+.vs li{padding-block:10px;border-top:1px solid var(--line-inv);color:var(--mint)}
+.vs .a{grid-column:1/-1}.vs .b{grid-column:1/-1}
+@media(min-width:900px){.vs .a{grid-column:2/5;padding-right:24px}.vs .b{grid-column:5/9}}
+
+/* planes */
+.scroll{overflow-x:auto}
+.table{width:100%;min-width:560px;border-collapse:collapse;font-size:var(--sm)}
+.table th,.table td{padding:14px 12px 14px 0;text-align:left;border-top:1px solid var(--line);vertical-align:baseline;font-weight:400}
+.table thead th{border-top:1px solid var(--ink);font-size:var(--lg);letter-spacing:-.03em;padding-block:16px 28px}
+.table tbody th{color:var(--muted);width:34%}
+.table tr:last-child > *{border-bottom:1px solid var(--ink)}
+.table .pro{color:var(--green-deep);font-weight:500}
+
+/* planes: un selector y la ficha del plan elegido, con sus cifras en grande */
+.plans{--pb:#fefdfb;--pf:#0f2e21;--pm:#6b787f;--pl:#d9d8d4;--pa:#08794a}
+.plans[data-plan=pro]{--pb:#0f2e21;--pf:#f7f5f3;--pm:#adebd1;--pl:#2b463b;--pa:#00bf6f}
+.plans[data-plan=agency]{--pb:#cae8dc;--pf:#0f2e21;--pm:#3d5a4d;--pl:#a9cdbd;--pa:#08794a}
+.plans-pick{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:20px}
+.plans-pick .seg button{height:52px;padding:0 22px;font-size:1.1rem}
+.plans-note{font-size:var(--sm);color:var(--muted)}
+.plans-card{display:grid;border:1px solid var(--ink);background:var(--pb);color:var(--pf);transition:background .6s cubic-bezier(.2,.8,.2,1),color .6s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:900px){.plans-card{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+.plans-who{display:flex;flex-direction:column;padding:clamp(20px,3vw,40px);min-width:0}
+.plans-who{container-type:inline-size}
+.plans-name{font-size:clamp(2.4rem,25cqi,9.5rem);line-height:.9;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap}
+.plans-for{margin-top:16px;max-width:22rem;font-size:var(--lg);line-height:1.08;letter-spacing:-.03em;color:var(--pm);transition:color .6s}
+.plans-price{margin-top:auto;padding-top:40px;font-size:var(--xl);line-height:1;letter-spacing:-.04em}
+.plans-price small{display:block;margin-top:8px;font-size:var(--sm);letter-spacing:-.01em;color:var(--pm);transition:color .6s}
+.plans-cta{margin-top:20px;text-decoration:none}
+.plans-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--pl);transition:border-color .6s}
+@media(min-width:900px){.plans-grid{border-top:0;border-left:1px solid var(--pl)}}
+@media(min-width:1200px){.plans-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.plans-grid div{padding:clamp(16px,2vw,28px);border-bottom:1px solid var(--pl);border-right:1px solid var(--pl);min-width:0;transition:border-color .6s}
+.plans-grid dt{min-height:2.7em;font-size:var(--sm);color:var(--pm);transition:color .6s}
+.plans-grid dd{margin-top:clamp(20px,3vw,44px);font-size:clamp(2.2rem,4.6vw,4.4rem);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.plans-grid dd small{display:block;margin-top:8px;min-height:1.3em;font-size:var(--sm);line-height:1.3;letter-spacing:-.01em;color:var(--pm);transition:color .6s}
+.plans-grid .yes dd{color:var(--pa)}
+.plans-grid .no dd{color:var(--pm);opacity:.55}
+.plans-all{margin-top:20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.plans-all summary{padding-block:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:1.1rem;font-weight:500;letter-spacing:-.02em}
+.plans-all summary::-webkit-details-marker{display:none}
+.plans-all summary::after{content:'+'}
+.plans-all[open] summary::after{content:'–'}
+.plans-all .table{margin-bottom:8px}
+
+/* preguntas */
+.faq details{border-top:1px solid var(--ink)}
+.faq details:last-child{border-bottom:1px solid var(--ink)}
+.faq summary{padding-block:22px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:var(--lg);line-height:1.08;letter-spacing:-.03em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-weight:400}
+.faq details[open] summary::after{content:'–'}
+.faq p{padding-bottom:24px;max-width:36rem;font-size:1.1rem;line-height:1.3}
+
+/* cierre */
+.steps li{display:flex;gap:24px;padding-block:14px;border-top:1px solid var(--line-inv);font-size:1.1rem;line-height:1.25}
+.steps li::before{content:counter(s,decimal-leading-zero);counter-increment:s;font-size:var(--xs);font-weight:500;padding-top:4px}
+.steps{counter-reset:s;margin-top:32px}
+.inv .field::placeholder{color:color-mix(in oklch,var(--mint) 60%,var(--ink))}
+.inv select.field option{color:#0f2e21}
+.inv .hint{color:var(--mint)}
+.end{padding-bottom:0}
+.end{overflow:clip}
+/* el cierre conserva siempre su fondo oscuro, pase lo que pase con el fondo animado */
+.fx .end[data-bg]{background:#0f2e21}
+.end .word{margin:clamp(40px,6vw,96px) 0 0 -.03em;color:var(--ink)}
+.end .huge{font-size:clamp(2.6rem,6.2vw,5.6rem)}
+footer{background:#0f2e21;color:#f7f5f3;font-size:var(--sm);padding-block:22px;border-top:1px solid var(--line-inv)}
+footer .g{row-gap:8px}
+footer a{color:#f7f5f3;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .15s,text-decoration-color .15s}
+footer a:hover{color:var(--green);text-decoration-color:currentColor}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre-in">
+    <i class="pre-bar"></i>
+    <p class="pre-say"><span><b>Enlaces cortos.</b><b>Página de enlaces.</b><b>Estadísticas.</b></span></p>
+    <div class="pre-row">
+      <p class="pre-word">ammly</p>
+      <p class="pre-n"><span class="d"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></i></span><span class="d"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></i></span><span class="d"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></i></span><em>%</em></p>
+    </div>
+  </div>
+</div>
+<script>
+// Pantalla de carga: espera a las tipografías, a todas las imágenes y al resto de recursos, y muestra el avance.
+// window.__pre es una promesa que se cumple cuando empieza a retirarse; la animación de entrada de la página la espera.
+(() => {
+  const root = document.documentElement, pre = document.getElementById('pre');
+  let release; window.__pre = new Promise((r) => (release = r));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rolls = [...pre.querySelectorAll('.pre-n .d')], bar = pre.querySelector('.pre-bar');
+  let total = 1, done = 0, shown = 0, over = false;
+  const t0 = performance.now();
+  const MIN_MS = 2600;   // lo que tarda como mínimo el contador en llegar a 100
+  const HOLD_MS = 650;   // pausa con el 100 en pantalla antes de subir el telón
+  const step = () => { done = Math.min(total, done + 1); };
+  const track = (promise) => { total++; Promise.resolve(promise).catch(() => {}).then(step); };
+
+  // 1. Tipografías (los tres grosores que usa la página). La pantalla no enseña texto hasta tenerlas, para que no salte.
+  const fonts = document.fonts ? Promise.all(['400', '500', '900'].map((w) => document.fonts.load(w + ' 1em "Inter Tight"'))) : Promise.resolve();
+  track(fonts);
+  fonts.catch(() => {}).then(() => pre.classList.add('ready'));
+  setTimeout(() => pre.classList.add('ready'), 1200);
+  // 2. Imágenes, también las perezosas y las que aún no se ven.
+  document.addEventListener('DOMContentLoaded', () => {
+    const seen = new Set();
+    document.querySelectorAll('img').forEach((img) => {
+      const src = img.currentSrc || img.src;
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      track(new Promise((res) => { const im = new Image(); im.onload = im.onerror = res; im.src = src; }));
+    });
+    step();   // el propio documento
+  });
+  // 3. Todo lo demás (hojas de estilo, guiones).
+  track(new Promise((res) => (document.readyState === 'complete' ? res() : addEventListener('load', res))));
+  // Si algo se atasca, no se retiene al visitante.
+  setTimeout(() => { done = total; }, 8000);
+
+  const paint = () => {
+    // Cada rodillo gira de forma continua; el de la izquierda solo avanza mientras el de su derecha pasa del 9 al 0.
+    const places = [shown / 100, shown / 10, shown];
+    let carry = places[2] % 10;
+    for (let i = 2; i >= 0; i--) {
+      const whole = Math.floor(places[i]) % 10;
+      const pos = i === 2 ? carry : whole + Math.max(0, carry - 9);
+      rolls[i].firstChild.style.transform = 'translateY(' + -pos + 'em)';
+      rolls[i].classList.toggle('off', i < 2 && shown < (i ? 10 : 100));
+      carry = pos;
+    }
+    bar.style.transform = 'scaleX(' + shown / 100 + ')';
+  };
+  const finish = () => {
+    over = true; shown = 100; paint();
+    const end = () => { root.classList.remove('loading'); pre.remove(); };
+    release();
+    if (calm || !window.gsap) return end();
+    // El telón sube y su contenido se queda un poco atrás.
+    gsap.to(pre, { yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.2, onComplete: end });
+    gsap.to(pre.querySelector('.pre-in'), { yPercent: 35, duration: 1.1, ease: 'expo.inOut', delay: 0.2 });
+  };
+  const loop = () => {
+    if (over) return;
+    const elapsed = performance.now() - t0;
+    // El avance mostrado no puede ir por delante ni de la carga real ni del reloj: así el contador sube con calma
+    // durante al menos MIN_MS aunque todo esté ya en caché, y nunca llega a 100 antes de que la carga termine.
+    const real = (done / total) * 100, clock = (elapsed / MIN_MS) * 100;
+    const goal = Math.min(real, clock, 100);
+    shown += (goal - shown) * 0.12;
+    if (goal - shown < 0.3) shown = goal;
+    paint();
+    if (done >= total && shown >= 100) { over = true; return setTimeout(finish, HOLD_MS); }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header>
+  <span class="word" aria-hidden="true">ammly</span>
+</header>
+
+<div class="nav-glass" aria-hidden="true"></div>
+<nav class="nav" aria-label="Principal">
+  <a class="mark" href="#">ammly</a>
+  <div class="nav-links">
+    <a class="opt" href="#para-quien"><span data-t="Para quién">Para quién</span></a>
+    <a class="opt" href="#navegador"><span data-t="Navegador">Navegador</span></a>
+    <a class="opt" href="#estadisticas"><span data-t="Estadísticas">Estadísticas</span></a>
+    <a class="opt" href="#planes"><span data-t="Planes">Planes</span></a>
+    <a class="opt" href="#preguntas"><span data-t="Preguntas">Preguntas</span></a>
+  </div>
+  <a class="in" href="#"><span data-t="Entrar">Entrar</span></a>
+</nav>
+<a class="nav-cta" href="#">Pide tu invitación</a>
+
+<main>
+  <div class="hero">
+    <div class="g">
+      <p class="c-a lbl">Enlaces cortos.<br>Página de enlaces.<br>Estadísticas.</p>
+      <div class="c-b">
+        <h1>El enlace de tu bio, por fin tuyo.</h1>
+        <p class="lead">Se abre donde debe, se mide de verdad y lo cambias cuando quieras.</p>
+        <form class="form" data-waitlist novalidate>
+          <label><span class="sr">Tu email</span><input class="field" type="email" name="email" placeholder="tu@email.com" autocomplete="email" required></label>
+          <label><span class="sr">Qué eres</span><select class="field" name="kind"><option value="creator">Soy creador</option><option value="brand">Soy marca</option><option value="agency">Soy agencia</option></select></label>
+          <!-- Campo trampa: invisible para las personas; los robots que rellenan todo se delatan. -->
+          <label class="trap" aria-hidden="true">No rellenes esto<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="captcha" hidden></div>
+          <button class="btn" type="submit">Quiero mi invitación</button>
+          <p class="hint" role="status" aria-live="polite">Sin tarjeta. Solo te escribimos para darte acceso.</p>
+        </form>
+      </div>
+      <div class="c-wide demo" id="demo">
+        <div class="demo-bar"><span>ammly.app/app</span><span>Demostración · no se guarda nada</span></div>
+        <div class="demo-body">
+          <div class="demo-main">
+            <h2 class="demo-t">Pruébalo: acorta un enlace</h2>
+            <form class="demo-form" novalidate>
+              <label class="sr" for="demo-url">Enlace largo</label>
+              <input id="demo-url" class="field" type="url" inputmode="url" placeholder="https://tutienda.com/ofertas/black-friday" autocomplete="off" autocapitalize="off" spellcheck="false">
+              <button class="btn" type="submit">Acortar</button>
+            </form>
+            <p class="demo-msg" role="status" aria-live="polite">Pega un enlace largo y te damos uno corto.</p>
+            <ul class="demo-list">
+              <li><div><b>ammly.link/Bf26iGm</b><span>calzadosmarea.com/black-friday · Instagram</span></div><em data-n="801">801</em><small>clics en 30 días</small></li>
+              <li><div><b>ammly.link/Bf26eMl</b><span>calzadosmarea.com/black-friday · Email</span></div><em data-n="521">521</em><small>clics en 30 días</small></li>
+            </ul>
+          </div>
+          <div class="demo-side">
+            <p class="demo-k">Clics de tus enlaces · últimos 7 días</p>
+            <p class="demo-n" id="demo-total">1.832</p>
+            <div class="demo-plot"><i class="dots"></i>
+            <svg class="demo-chart" viewBox="0 0 700 220" preserveAspectRatio="none" role="img" aria-label="Clics por día de la última semana, con el máximo el 17 de noviembre">
+              <path class="area" d=""/><path class="line" d=""/><circle class="now" r="5"/>
+            </svg>
+            </div>
+            <p class="demo-x"><span>13 nov</span><span>19 nov</span></p>
+            <p class="hint">Cuenta de demostración</p>
+          </div>
+        </div>
+        <noscript><img src="img/panel-acortador.png" width="2560" height="1600" alt="Panel de ammly: el acortador y los clics de la última semana"></noscript>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee " aria-hidden="true"><div class="marquee-track"><span>Enlaces cortos</span><i></i><span>Página de enlaces</span><i></i><span>Estadísticas</span><i></i><span>ammly.link/@tu-nombre</span><i></i><span>Enlaces cortos</span><i></i><span>Página de enlaces</span><i></i><span>Estadísticas</span><i></i><span>ammly.link/@tu-nombre</span><i></i><span>Enlaces cortos</span><i></i><span>Página de enlaces</span><i></i><span>Estadísticas</span><i></i><span>ammly.link/@tu-nombre</span><i></i><span>Enlaces cortos</span><i></i><span>Página de enlaces</span><i></i><span>Estadísticas</span><i></i><span>ammly.link/@tu-nombre</span><i></i></div></div>
+
+  <section class="t-mint" data-bg="#cae8dc" data-line="#c0dfd2" id="enlace">
+    <div class="g">
+      <p class="c-a lbl" style="margin-bottom:32px">Un enlace, muchos destinos</p>
+      <h2 class="c-b say" style="margin-bottom:clamp(28px,4vw,56px)">Ya está en tu bio, en el cartel de la tienda y en un vídeo. Cambias a dónde lleva sin volver a publicar nada.</h2>
+      <p class="c-all url" data-cur="El enlace publicado no cambia"><span>ammly.link/</span>Kp3x9Qa</p>
+      <div class="c-wide swap" id="swap">
+        <div class="swap-pick">
+          <p class="swap-k">Elige la campaña de este mes</p>
+          <div class="seg" role="group" aria-label="Campaña">
+            <button type="button" data-to="tienda.com/rebajas-verano">Rebajas de verano</button><button type="button" data-to="tienda.com/vuelta-al-cole">Vuelta al cole</button><button type="button" data-to="tienda.com/black-friday" aria-pressed="true">Black Friday</button>
+          </div>
+        </div>
+        <ul class="swap-rows" aria-live="polite">
+          <li><small>En tu bio de Instagram</small><b>ammly.link/Kp3x9Qa</b><span>lleva a <em>tienda.com/black-friday</em></span></li>
+          <li><small>En el cartel de la tienda, con su QR</small><b>ammly.link/Kp3x9Qa</b><span>lleva a <em>tienda.com/black-friday</em></span></li>
+          <li><small>En un vídeo de TikTok de hace meses</small><b>ammly.link/Kp3x9Qa</b><span>lleva a <em>tienda.com/black-friday</em></span></li>
+        </ul>
+        <p class="hint">Un solo cambio y los tres sitios llevan al destino nuevo. Queda apuntado quién lo cambió y cuándo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="para-quien">
+    <div class="quien-bgs" aria-hidden="true">
+      <div class="qb"><img src="img/quien/creadores.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
+      <div class="qb"><img src="img/quien/marcas.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
+      <div class="qb"><img src="img/quien/agencias.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="g">
+      <p class="c-a lbl" style="margin-bottom:32px">Para quién</p>
+      <h2 class="c-b say" style="margin-bottom:clamp(28px,4vw,56px)">Para quien vive de un enlace.</h2>
+      <ul class="g rows c-all" style="padding:0">
+        <li><span class="n">Creadores</span><h3 class="big">Tu página, tu nombre</h3><p>ammly.link/@tu-nombre, con tu foto, tus botones y tus redes.<small>Sabes qué red te trae los clics y cambias un botón sin tocar la bio.</small></p></li>
+        <li><span class="n">Marcas</span><h3 class="big">Un enlace por campaña</h3><p>Y uno por canal, cada uno con su medición.<small>Clics por red, país y dispositivo. Sin bots ni vistas previas en las cifras.</small></p></li>
+        <li><span class="n">Agencias</span><h3 class="big">Todos tus clientes</h3><p>En una cuenta, cada uno con su espacio y su equipo.<small>Roles por cliente, registro de cambios y páginas sin nuestra marca.</small></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="inv" data-bg="#0f2e21" data-line="#19392c" id="navegador">
+    <div class="g">
+      <p class="c-a lbl" style="margin-bottom:32px">Instagram y TikTok</p>
+      <h2 class="c-all huge">Sale de la app.<br><em>Se abre en Safari.</em></h2>
+      <p class="c-b say" style="margin-top:clamp(28px,4vw,56px)">Dentro de una app, los enlaces se abren en un navegador recortado. Ahí la gente no tiene sus contraseñas ni su tarjeta, y se va.</p>
+    </div>
+    <div class="g vs">
+      <div class="a"><h3>Un enlace normal</h3><p class="big">Se queda dentro de la app</p><ul><li>Sin sesión iniciada en tu tienda</li><li>Sin Apple Pay ni tarjetas guardadas</li><li>Si cierra la app, pierde la página</li></ul></div>
+      <div class="b"><h3>Con ammly</h3><p class="big">Se abre en Safari o Chrome</p><ul><li>Con sus cuentas y sus pagos de siempre</li><li>El clic sigue contando como Instagram o TikTok</li><li>Lo apagas en cada enlace si no lo quieres</li></ul></div>
+      <div class="c-wide ph" hidden style="color:var(--mint)">[ vídeo real pendiente · 16:9 · un enlace abriéndose en Safari desde Instagram, grabado en un iPhone ]</div>
+    </div>
+  </section>
+
+  <section id="estadisticas">
+    <div class="g">
+      <p class="c-a lbl" style="margin-bottom:32px">Estadísticas</p>
+      <h2 class="c-b say">Clics por enlace, red social, país y dispositivo. Se entienden a la primera.</h2>
+      <div class="c-wide demo stats" id="stats">
+        <div class="demo-bar"><span>ammly.app/app · Estadísticas de Calzados Marea</span><span>Cuenta de demostración</span></div>
+        <div class="demo-body">
+          <div class="demo-main">
+            <div class="stats-head">
+              <div>
+                <p class="demo-k" id="stats-k">Clics · últimos 30 días</p>
+                <p class="demo-n" id="stats-n">–</p>
+                <p class="stats-delta" id="stats-delta"></p>
+              </div>
+              <div class="seg" role="group" aria-label="Periodo">
+                <button type="button" data-days="7">7 días</button><button type="button" data-days="14">14 días</button><button type="button" data-days="30" aria-pressed="true">30 días</button>
+              </div>
+            </div>
+            <div class="stats-plot" tabindex="0" role="img" aria-label="Clics por día. Pasa el cursor o usa las flechas para ver cada día.">
+              <i class="dots"></i>
+              <svg class="demo-chart" viewBox="0 0 700 240" preserveAspectRatio="none" aria-hidden="true"><path class="area" d=""/><path class="line" d=""/></svg>
+              <i class="stats-rule"></i><i class="stats-dot"></i>
+              <p class="stats-tip" aria-live="polite"></p>
+            </div>
+            <p class="demo-x"><span id="stats-from"></span><span id="stats-to"></span></p>
+          </div>
+          <div class="demo-side">
+            <div class="seg" role="group" aria-label="Repartir por">
+              <button type="button" data-dim="src" aria-pressed="true">Origen</button><button type="button" data-dim="cty">País</button><button type="button" data-dim="dev">Dispositivo</button>
+            </div>
+            <ul class="stats-bars" id="stats-bars"></ul>
+            <p class="hint" id="stats-hint">Pulsa una fila para ver solo sus clics en el gráfico.</p>
+          </div>
+        </div>
+        <noscript><img src="img/panel-estadisticas.png" width="2560" height="1600" alt="Estadísticas de una unidad en ammly: clics por día y reparto por origen"></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="planes" style="padding-top:0">
+    <div class="g">
+      <h2 class="c-all huge" style="margin-bottom:clamp(28px,4vw,56px)">Empieza gratis</h2>
+      <div class="c-wide plans" id="plan" data-plan="pro">
+        <div class="plans-pick">
+          <div class="seg" role="group" aria-label="Plan">
+            <button type="button" data-plan="free">Gratis</button><button type="button" data-plan="pro" aria-pressed="true">Pro</button><button type="button" data-plan="agency">Agencia</button>
+          </div>
+          <p class="plans-note">Cambia de plan para ver qué incluye cada uno.</p>
+        </div>
+        <div class="plans-card" aria-live="polite">
+          <div class="plans-who">
+            <p class="plans-name" id="plan-name">Pro</p>
+            <p class="plans-for" id="plan-for"></p>
+            <p class="plans-price"><span id="plan-price"></span><small id="plan-per"></small></p>
+            <a class="btn plans-cta" href="#">Pide tu invitación</a>
+          </div>
+          <dl class="plans-grid" id="plan-grid"></dl>
+        </div>
+        <details class="plans-all">
+          <summary>Ver la comparativa completa</summary>
+          <div class="scroll">
+        <table class="table">
+          <thead><tr><th scope="col"><span class="sr">Qué incluye</span></th><th scope="col">Gratis</th><th scope="col" class="pro">Pro</th><th scope="col">Agencia</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Páginas de enlaces</th><td>1</td><td class="pro">3</td><td>25 por cliente</td></tr>
+            <tr><th scope="row">Enlaces cortos activos</th><td>10</td><td class="pro">1.000</td><td>10.000</td></tr>
+            <tr><th scope="row">Estadísticas</th><td>7 días</td><td class="pro">90 días</td><td>90 días</td></tr>
+            <tr><th scope="row">Canales, campañas y UTM</th><td>No</td><td class="pro">Sí</td><td>Sí</td></tr>
+            <tr><th scope="row">Diseño propio, SEO y sin nuestra marca</th><td>No</td><td class="pro">Sí</td><td>Sí</td></tr>
+            <tr><th scope="row">Personas en el equipo</th><td>1</td><td class="pro">3</td><td>15 por cliente</td></tr>
+            <tr><th scope="row">Clientes o unidades</th><td>1</td><td class="pro">1</td><td>10</td></tr>
+            <tr><th scope="row">Precio</th><td>0 €</td><td class="pro">[ pendiente ]</td><td>[ pendiente ]</td></tr>
+          </tbody>
+        </table>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas" style="padding-top:0">
+    <div class="g">
+      <p class="c-a lbl" style="margin-bottom:32px">Preguntas</p>
+      <div class="c-b faq">
+        <details open><summary>¿Cuándo recibo la invitación?</summary><p>[ respuesta pendiente: depende de cómo vayas a dar acceso ]</p></details>
+        <details><summary>¿Puedo cambiar un enlace que ya he publicado?</summary><p>Sí. El enlace corto no cambia; cambias a dónde lleva.</p></details>
+        <details><summary>¿Qué hacéis con mi email?</summary><p>Lo usamos para darte acceso y nada más. Puedes pedir que lo borremos cuando quieras.</p></details>
+        <details><summary>¿Hace falta instalar algo?</summary><p>No. Todo funciona desde el navegador, en el móvil y en el ordenador.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee marquee-green" aria-hidden="true"><div class="marquee-track"><span>Pide tu invitación</span><i></i><span>Sin tarjeta</span><i></i><span>Empieza gratis</span><i></i><span>Pide tu invitación</span><i></i><span>Sin tarjeta</span><i></i><span>Empieza gratis</span><i></i><span>Pide tu invitación</span><i></i><span>Sin tarjeta</span><i></i><span>Empieza gratis</span><i></i><span>Pide tu invitación</span><i></i><span>Sin tarjeta</span><i></i><span>Empieza gratis</span><i></i></div></div>
+
+  <section class="inv end" data-bg="#0f2e21" data-line="#19392c">
+    <div class="g">
+      <div class="c-a" style="margin-bottom:48px">
+        <p class="lbl">Lista de espera</p>
+        <ol class="steps">
+          <li>Dejas tu email. Nada más, sin tarjeta.</li>
+          <li>Te llega la invitación para poner tu contraseña.</li>
+          <li>Publicas tu página y la pones en la bio.</li>
+        </ol>
+      </div>
+      <div class="c-b">
+        <h2 class="huge">Pide tu invitación</h2>
+        <form class="form" data-waitlist novalidate>
+          <label><span class="sr">Tu email</span><input class="field" type="email" name="email" placeholder="tu@email.com" autocomplete="email" required></label>
+          <label><span class="sr">Qué eres</span><select class="field" name="kind"><option value="creator">Soy creador</option><option value="brand">Soy marca</option><option value="agency">Soy agencia</option></select></label>
+          <!-- Campo trampa: invisible para las personas; los robots que rellenan todo se delatan. -->
+          <label class="trap" aria-hidden="true">No rellenes esto<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="captcha" hidden></div>
+          <button class="btn" type="submit">Quiero mi invitación</button>
+          <p class="hint" role="status" aria-live="polite">Solo te escribimos para darte acceso.</p>
+        </form>
+      </div>
+    </div>
+    <span class="word" aria-hidden="true">ammly</span>
+  </section>
+</main>
+
+<footer>
+  <div class="g">
+    <span style="grid-column:1/3">ammly</span>
+    <a style="grid-column:span 2" href="#">Aviso legal</a>
+    <a style="grid-column:span 2" href="#">Privacidad</a>
+    <a style="grid-column:span 2" href="#">hola@ammly.app</a>
+  </div>
+</footer>
+<div class="v0">Boceto v1 · estilo de retícula · el formulario guarda en la lista de espera local</div>
+
+<div class="progress" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"><i class="cur-box"></i><i class="cur-dot"></i><span class="cur-tag"></span></div>
+<style>
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:7;background:var(--green);transform:scaleX(0);transform-origin:0 50%}
+html{overflow-x:clip}
+main{overflow-x:clip}
+.fx .word{will-change:transform}
+/* cursor propio: un punto verde y un marco cuadrado que lo sigue con retraso */
+.cur{display:none}
+.cur-on,.cur-on a,.cur-on button,.cur-on summary,.cur-on figure{cursor:none}
+/* el contenedor no crea contexto de apilamiento: así el marco se mezcla con la página y se ve sobre cualquier fondo */
+.cur-on .cur{display:block}
+.cur i,.cur-tag{position:fixed;left:0;top:0;z-index:9;pointer-events:none}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--green)}
+.cur-box{width:34px;height:34px;border:1px solid #f7f5f3;mix-blend-mode:difference;transition:background .25s,border-color .25s}
+.cur.is-link .cur-box{background:#f7f5f3}
+.cur.is-link .cur-dot,.cur.is-merge .cur-dot,.cur.is-text .cur-dot,.cur.is-text .cur-box{opacity:0}
+.cur.is-merge .cur-box{background:#f7f5f3}
+.cur-tag{margin:22px 0 0 22px;padding:6px 10px;background:var(--green);color:#0f2e21;font-size:var(--xs);font-weight:500;white-space:nowrap;opacity:0;transition:opacity .2s}
+.cur.has-tag .cur-tag{opacity:1}
+.fx header .word{clip-path:inset(-20% 0 -10% 0)}
+</style>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/SplitText.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+// Lista de espera: los dos formularios envían a la API (POST /api/waitlist), que guarda el alta y avisa por correo.
+(() => {
+  const forms = [...document.querySelectorAll('form[data-waitlist]')];
+  if (!forms.length) return;
+  const TEXT = {
+    sending: 'Enviando…',
+    done: 'Hecho. Estás en la lista: te escribiremos a ese email.',
+    invalid: 'Revisa el email: no parece una dirección válida.',
+    captcha: 'Marca la casilla de comprobación y vuelve a enviar.',
+    busy: 'Demasiados intentos seguidos. Prueba dentro de un rato.',
+    offline: 'No hemos podido enviarlo. Comprueba la conexión y vuelve a intentarlo.',
+  };
+
+  // Ficha anti-CSRF: el servidor solo acepta altas que lleven una ficha suya reciente. Se pide al tocar el formulario
+  // y se renueva sola si ha caducado o el servidor se ha reiniciado.
+  let csrf = null;
+  const freshToken = () => (csrf = fetch('/api/waitlist/token').then((r) => (r.ok ? r.json() : null)).then((j) => j?.token ?? null).catch(() => null));
+  const send = async (payload, retry = true) => {
+    const res = await fetch('/api/waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': (await (csrf ?? freshToken())) ?? '' },
+      body: JSON.stringify(payload),
+    });
+    if (res.status === 403 && retry) { freshToken(); return send(payload, false); }
+    return res;
+  };
+
+  // Captcha (Cloudflare Turnstile): solo si el servidor lo tiene configurado. Se carga al primer toque del formulario.
+  let siteKey = null, turnstileReady = null;
+  const config = fetch('/api/config').then((r) => (r.ok ? r.json() : null)).then((c) => { siteKey = c?.turnstileSiteKey ?? null; }).catch(() => {});
+  const loadTurnstile = () => (turnstileReady ??= new Promise((res, rej) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    sc.async = true; sc.onload = res; sc.onerror = rej;
+    document.head.append(sc);
+  }));
+  const captchaFor = async (form) => {
+    await config;
+    if (!siteKey || form.dataset.captcha) return;
+    form.dataset.captcha = 'loading';
+    try {
+      await loadTurnstile();
+      const box = form.querySelector('.captcha');
+      box.hidden = false;
+      form.dataset.captcha = window.turnstile.render(box, {
+        sitekey: siteKey, theme: form.closest('.inv') ? 'dark' : 'light', size: 'flexible',
+        callback: (token) => { form.dataset.token = token; },
+        'expired-callback': () => { delete form.dataset.token; },
+      });
+    } catch { delete form.dataset.captcha; }
+  };
+
+  forms.forEach((form) => {
+    const hint = form.querySelector('.hint'), btn = form.querySelector('.btn'), email = form.elements.email;
+    const label = btn.textContent, idle = hint.textContent;
+    const say = (text, kind) => { hint.textContent = text; hint.classList.toggle('ok', kind === 'ok'); hint.classList.toggle('bad', kind === 'bad'); };
+    form.addEventListener('focusin', () => { csrf ?? freshToken(); captchaFor(form); }, { once: true });
+    email.addEventListener('input', () => { if (hint.classList.contains('bad')) say(idle); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.classList.contains('is-busy') || form.classList.contains('is-done')) return;
+      if (!email.value.trim() || !email.checkValidity()) { say(TEXT.invalid, 'bad'); email.focus(); return; }
+      await captchaFor(form);
+      if (siteKey && !form.dataset.token) { say(TEXT.captcha, 'bad'); return; }
+      form.classList.add('is-busy'); say(TEXT.sending);
+      try {
+        const res = await send({ email: email.value, kind: form.elements.kind.value, locale: document.documentElement.lang === 'en' ? 'en' : 'es', website: form.elements.website.value, captchaToken: form.dataset.token });
+        if (res.ok) {
+          // Los dos formularios son la misma lista: se cierran a la vez.
+          forms.forEach((f) => {
+            f.classList.add('is-done');
+            f.querySelector('.btn').textContent = 'Estás en la lista';
+            f.querySelectorAll('.field').forEach((el) => (el.disabled = true));
+            const h = f.querySelector('.hint'); h.textContent = TEXT.done; h.classList.remove('bad'); h.classList.add('ok');
+          });
+          return;
+        }
+        const error = (await res.json().catch(() => ({}))).error;
+        say(res.status === 429 ? TEXT.busy : error === 'captcha_failed' ? TEXT.captcha : res.status === 400 ? TEXT.invalid : TEXT.offline, 'bad');
+        // Cada comprobación del captcha vale una sola vez.
+        if (window.turnstile && form.dataset.captcha && form.dataset.captcha !== 'loading') { window.turnstile.reset(form.dataset.captcha); delete form.dataset.token; }
+      } catch { say(TEXT.offline, 'bad'); }
+      finally { form.classList.remove('is-busy'); if (!form.classList.contains('is-done')) btn.textContent = label; }
+    });
+  });
+})();
+</script>
+<script>
+// Acortador de demostración: genera un enlace corto de mentira en el navegador; no se envía nada a ningún sitio.
+(() => {
+  const demo = document.querySelector('#demo');
+  if (!demo) return;
+  const form = demo.querySelector('.demo-form'), input = demo.querySelector('#demo-url'), msg = demo.querySelector('.demo-msg');
+  const list = demo.querySelector('.demo-list'), total = demo.querySelector('#demo-total'), svg = demo.querySelector('.demo-chart');
+  const days = [262, 214, 221, 289, 335, 334, 177]; // clics por día de la cuenta de demostración
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Interpolación con salida suave; con «reducir movimiento» salta al final.
+  const tween = (ms, fn) => {
+    if (calm) return fn(1);
+    const t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / ms); fn(1 - Math.pow(1 - k, 4)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const pop = (el) => !calm && el.animate([{ transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+
+  const draw = (grow = 1) => {
+    const W = 700, H = 220, top = Math.max(...days) * 1.15;
+    const pts = days.map((v, i) => [(i / (days.length - 1)) * W, H - ((v * grow) / top) * H]);
+    const d = pts.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join(' ');
+    svg.querySelector('.line').setAttribute('d', d);
+    svg.querySelector('.area').setAttribute('d', d + ' L' + W + ' ' + H + ' L0 ' + H + ' Z');
+    demo.querySelector('.dots').style.clipPath = 'polygon(' + pts.map(([x, y]) => ((x / W) * 100).toFixed(2) + '% ' + ((y / H) * 100).toFixed(2) + '%').join(',') + ',100% 100%,0 100%)';
+    const [x, y] = pts[pts.length - 1];
+    svg.querySelector('.now').setAttribute('cx', x); svg.querySelector('.now').setAttribute('cy', y);
+    total.textContent = fmt(Math.round(days.reduce((a, b) => a + b, 0) * grow));
+  };
+  draw();
+  // La primera vez que se ve, el gráfico crece desde la base y el total cuenta hacia arriba.
+  new IntersectionObserver((entries, io) => {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    tween(1400, draw);
+  }, { threshold: 0.3 }).observe(demo);
+
+  const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('bad', !!bad); };
+  const code = () => Array.from({ length: 7 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'[Math.floor(Math.random() * 56)]).join('');
+  const parse = (raw) => {
+    const v = raw.trim();
+    if (!v) return null;
+    try {
+      const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v);
+      return /^[^\s.]+(\.[^\s.]+)+$/.test(u.hostname) ? u : null;
+    } catch { return null; }
+  };
+  // El código aparece letra a letra, como si se estuviera generando.
+  const type = (el, prefix, text) => {
+    if (calm) { el.textContent = prefix + text; return; }
+    let i = 0;
+    const tick = () => {
+      el.textContent = prefix + text.slice(0, i) + Array.from({ length: text.length - i }, code).map((c) => c[0]).join('');
+      if (i++ < text.length) setTimeout(tick, 55);
+    };
+    tick();
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const url = parse(input.value);
+    if (!url) { say(input.value.trim() ? 'Eso no parece un enlace. Prueba con algo como tutienda.com/ofertas' : 'Pega primero un enlace largo.', true); input.focus(); return; }
+    const short = 'ammly.link/' + code();
+    list.querySelector('.new')?.remove();
+    const li = document.createElement('li');
+    li.className = 'new';
+    li.innerHTML = '<div><b></b><span></span></div><em data-n="0">0</em><small>clics</small>' +
+      '<p class="demo-acts"><button type="button" data-act="copy">Copiar</button><button type="button" data-act="click">Simular un clic</button><a class="go" href="#">Pide tu invitación para guardarlo</a></p>';
+    li.querySelector('span').textContent = (url.host + url.pathname + url.search).replace(/\/$/, '');
+    li.dataset.short = short;
+    list.prepend(li);
+    if (!calm) {
+      // La fila nueva se abre empujando a las demás.
+      const h = li.offsetHeight;
+      li.animate([{ height: '0px', opacity: 0, paddingBlock: '0px' }, { height: h + 'px', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = null;
+      li.style.overflow = 'hidden'; setTimeout(() => (li.style.overflow = ''), 540);
+    }
+    type(li.querySelector('b'), 'ammly.link/', short.slice(11));
+    say('Listo. Este enlace es de demostración: todavía no lleva a ningún sitio.');
+    input.value = '';
+  });
+
+  list.addEventListener('click', async (e) => {
+    const li = e.target.closest('li.new');
+    if (!li) return;
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act === 'copy') {
+      try { await navigator.clipboard.writeText('https://' + li.dataset.short); e.target.textContent = 'Copiado'; }
+      catch { e.target.textContent = 'No se pudo copiar'; }
+      setTimeout(() => (e.target.textContent = 'Copiar'), 1600);
+    }
+    if (act === 'click') {
+      const n = li.querySelector('em');
+      n.dataset.n = +n.dataset.n + 1; n.textContent = fmt(n.dataset.n);
+      li.querySelector('small').textContent = n.dataset.n === '1' ? 'clic simulado' : 'clics simulados';
+      days[days.length - 1] += 1; draw();
+      pop(n); pop(total);
+      if (!calm) svg.querySelector('.now').animate([{ r: 5 }, { r: 14 }, { r: 5 }], { duration: 500, easing: 'ease-out' });
+    }
+    if (e.target.closest('.go')) {
+      e.preventDefault();
+      const email = document.querySelector('.hero .form input[type=email]');
+      email.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+      email.focus({ preventScroll: true });
+    }
+  });
+})();
+</script>
+<script>
+// Estadísticas de demostración: los clics reales de la cuenta de demostración, con periodo, reparto y filtro.
+(() => {
+  const root = document.querySelector('#stats');
+  if (!root) return;
+  const DATA = {"dates":["2026-10-21","2026-10-22","2026-10-23","2026-10-24","2026-10-25","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-10-31","2026-11-01","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19"],"all":[6,6,7,6,6,8,11,12,10,14,7,8,14,14,18,17,17,13,13,22,139,278,289,272,196,204,315,334,334,177],"src":{"google":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,8,10,8,8,8,10,12,11,5],"page":[1,1,1,1,1,1,2,4,1,3,1,1,3,4,4,4,4,3,3,5,30,63,62,54,42,45,77,72,78,34],"instagram":[4,4,4,4,4,5,7,6,7,8,5,5,8,7,9,9,9,8,8,12,55,97,109,94,68,73,113,128,126,70],"direct":[1,1,1,1,1,1,1,1,1,2,1,1,2,2,4,3,3,1,1,4,28,58,56,65,41,42,60,65,59,36],"tiktok":[0,0,1,0,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,20,47,47,47,35,34,51,51,55,30],"facebook":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,5,4,2,2,4,6,5,2]},"cty":{"ES":[6,6,7,6,6,8,10,11,9,12,7,8,12,13,16,15,15,11,11,20,116,226,236,223,163,171,256,267,267,150],"PT":[0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,1,1,1,1,1,11,21,22,20,15,14,25,29,28,12],"MX":[0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,1,1,1,12,31,31,29,18,19,34,38,39,15]},"dev":{"mobile":[5,5,6,5,5,7,10,10,9,13,6,7,13,12,15,14,15,12,12,18,111,215,224,211,153,159,240,259,257,139],"desktop":[1,1,1,1,1,1,1,2,1,1,1,1,1,2,3,3,2,1,1,4,27,53,54,51,38,39,64,64,66,34],"tablet":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,10,11,10,5,6,11,11,11,4]}};
+  const NAMES = {
+    src: { instagram: 'Instagram', tiktok: 'TikTok', page: 'Tu página de enlaces', direct: 'Directo', google: 'Google', facebook: 'Facebook' },
+    cty: { ES: 'España', MX: 'México', PT: 'Portugal' },
+    dev: { mobile: 'Móvil', desktop: 'Ordenador', tablet: 'Tableta' },
+  };
+  const $ = (sel) => root.querySelector(sel);
+  const plot = $('.stats-plot'), bars = $('#stats-bars'), tip = $('.stats-tip');
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  const day = (iso, long) => new Date(iso + 'T00:00:00').toLocaleDateString('es-ES', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short' });
+  const W = 700, H = 240;
+  let days = 30, dim = 'src', pick = null, shown = [], at = -1;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tween = (ms, fn) => {
+    if (calm) return fn(1);
+    const t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / ms); fn(1 - Math.pow(1 - k, 4)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  // El texto que cambia entra con un pequeño desplazamiento.
+  const swap = (el, text) => {
+    if (el.textContent === text) return;
+    el.textContent = text;
+    if (!calm) el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  };
+  // El gráfico se dibuja siempre con N puntos, para poder pasar de una serie a otra aunque tengan distinto número de días.
+  const N = 90;
+  let cur = new Array(N).fill(0), curTop = 0, curTotal = 0, run = 0;
+  const resample = (a) => Array.from({ length: N }, (_, i) => {
+    const x = (i / (N - 1)) * (a.length - 1), j = Math.floor(x);
+    return a[j] + ((a[j + 1] ?? a[j]) - a[j]) * (x - j);
+  });
+  const paint = () => {
+    const d = cur.map((v, i) => (i ? 'L' : 'M') + ((i / (N - 1)) * W).toFixed(1) + ' ' + (H - (v / curTop) * H).toFixed(1)).join(' ');
+    $('.line').setAttribute('d', d);
+    $('.area').setAttribute('d', d + ' L' + W + ' ' + H + ' L0 ' + H + ' Z');
+    $('.dots').style.clipPath = 'polygon(' + cur.map((v, i) => ((i / (N - 1)) * 100).toFixed(2) + '% ' + ((1 - v / curTop) * 100).toFixed(2) + '%').join(',') + ',100% 100%,0 100%)';
+    $('#stats-n').textContent = fmt(Math.round(curTotal));
+  };
+  const morph = (series, top, total) => {
+    const to = resample(series), from = cur.slice(), top0 = curTop || top, n0 = curTotal, id = ++run;
+    tween(800, (k) => {
+      if (id !== run) return;
+      cur = to.map((v, i) => from[i] + (v - from[i]) * k);
+      curTop = top0 + (top - top0) * k; curTotal = n0 + (total - n0) * k;
+      paint();
+    });
+  };
+
+  let replay = false;
+  const full = () => (pick ? DATA[dim][pick] : DATA.all);
+  const render = () => {
+    const series = full();
+    shown = series.slice(-days);
+    const dates = DATA.dates.slice(-days), total = sum(shown), prev = sum(series.slice(-days * 2, -days));
+    const top = Math.max(1, ...shown) * 1.12;
+    morph(shown, top, total);
+    swap($('#stats-k'), (pick ? NAMES[dim][pick] : 'Clics') + ' · últimos ' + days + ' días');
+    swap($('#stats-delta'), series.length >= days * 2 && prev > 0
+      ? (total >= prev ? '▲ +' : '▼ −') + Math.abs(Math.round((total / prev - 1) * 100)) + ' % frente a los ' + days + ' días anteriores' : '');
+    $('#stats-from').textContent = day(dates[0]); $('#stats-to').textContent = day(dates[dates.length - 1]);
+    root.querySelectorAll('[data-days]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.days === days)));
+
+    // Reparto del periodo (siempre sobre el total, para que el filtro no lo vacíe).
+    const rows = Object.entries(DATA[dim]).map(([k, v]) => [k, sum(v.slice(-days))]).sort((a, b) => b[1] - a[1]);
+    const all = sum(rows.map((r) => r[1])) || 1;
+    const fresh = bars.dataset.dim !== dim || replay;
+    replay = false;
+    const before = new Map([...bars.children].map((li) => [li, li.getBoundingClientRect().top]));
+    if (fresh) {
+      bars.dataset.dim = dim;
+      bars.innerHTML = rows.map(([k], i) => `<li class="in" style="--i:${i}"><button type="button" data-key="${k}" aria-pressed="false"><b>${NAMES[dim][k] ?? k}</b><em></em><small></small><i></i></button></li>`).join('');
+    }
+    rows.forEach(([k, n]) => {
+      const b = bars.querySelector(`[data-key="${k}"]`);
+      swap(b.querySelector('em'), Math.round((n / all) * 100) + ' %');
+      swap(b.querySelector('small'), fmt(n) + (n === 1 ? ' clic' : ' clics'));
+      const grow = () => b.querySelector('i').style.setProperty('--w', (n / rows[0][1]) * 100 + '%');
+      // Las barras recién creadas parten de cero para que se vea cómo crecen.
+      fresh ? requestAnimationFrame(() => requestAnimationFrame(grow)) : grow();
+      b.setAttribute('aria-pressed', String(pick === k));
+      b.parentElement.style.order = rows.findIndex((r) => r[0] === k);
+    });
+    bars.style.display = 'flex'; bars.style.flexDirection = 'column';
+    // Si cambia el orden (otro periodo), cada fila se desliza hasta su nuevo sitio.
+    if (!fresh && !calm) [...bars.children].forEach((li) => {
+      const dy = before.get(li) - li.getBoundingClientRect().top;
+      if (dy) li.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+    bars.classList.toggle('filtered', !!pick);
+    $('#stats-hint').textContent = pick ? 'Viendo solo ' + NAMES[dim][pick] + '. Pulsa otra vez para quitar el filtro.' : 'Pulsa una fila para ver solo sus clics en el gráfico.';
+    root.querySelectorAll('[data-dim]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dim === dim)));
+    if (at >= 0) point(Math.min(at, shown.length - 1));
+  };
+
+  // Punto y etiqueta del día señalado.
+  const point = (i) => {
+    at = i;
+    const top = Math.max(1, ...shown) * 1.12, x = (i / (shown.length - 1)) * 100, y = (1 - shown[i] / top) * 100;
+    $('.stats-rule').style.left = x + '%';
+    $('.stats-dot').style.left = x + '%'; $('.stats-dot').style.top = y + '%';
+    tip.style.left = x + '%'; tip.classList.toggle('left', x > 60);
+    tip.innerHTML = day(DATA.dates.slice(-days)[i], true) + '<b>' + fmt(shown[i]) + (shown[i] === 1 ? ' clic' : ' clics') + '</b>';
+    plot.classList.add('on');
+  };
+  plot.addEventListener('pointermove', (e) => {
+    const r = plot.getBoundingClientRect();
+    point(Math.max(0, Math.min(shown.length - 1, Math.round(((e.clientX - r.left) / r.width) * (shown.length - 1)))));
+  });
+  plot.addEventListener('pointerleave', () => { plot.classList.remove('on'); at = -1; });
+  plot.addEventListener('focus', () => point(at < 0 ? shown.length - 1 : at));
+  plot.addEventListener('blur', () => { plot.classList.remove('on'); at = -1; });
+  plot.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    point(Math.max(0, Math.min(shown.length - 1, (at < 0 ? shown.length - 1 : at) + step)));
+  });
+
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.days) days = +b.dataset.days;
+    if (b.dataset.dim && b.dataset.dim !== dim) { dim = b.dataset.dim; pick = null; }
+    if (b.dataset.key) pick = pick === b.dataset.key ? null : b.dataset.key;
+    render();
+  });
+  render();
+  // La primera vez que se ve, todo vuelve a entrar desde cero: el gráfico sube, el total cuenta y las barras crecen.
+  new IntersectionObserver((entries, io) => {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    if (calm) return;
+    cur = new Array(N).fill(0); curTotal = 0; replay = true;
+    render();
+  }, { threshold: 0.3 }).observe(root);
+})();
+</script>
+<script>
+// Planes: al elegir uno cambia la ficha entera, con las cifras contando hasta el nuevo valor.
+(() => {
+  const root = document.querySelector('#plan');
+  if (!root) return;
+  // Límites tomados de apps/api/src/billing/plans.ts. [etiqueta, cifra o Sí/No, aclaración]
+  const PLANS = {
+    free: { name: 'Gratis', who: 'Para estrenar tu página y ver cómo funciona.', price: '0 €', per: 'para siempre',
+      rows: [['Páginas de enlaces', 1, ''], ['Enlaces cortos activos', 10, ''], ['Estadísticas', 7, 'días de historial'], ['Personas en el equipo', 1, ''], ['Canales, campañas y UTM', false, ''], ['Diseño propio, SEO y sin nuestra marca', false, '']] },
+    pro: { name: 'Pro', who: 'Para creadores y marcas que viven de sus enlaces.', price: '[ pendiente ]', per: 'precio por decidir',
+      rows: [['Páginas de enlaces', 3, ''], ['Enlaces cortos activos', 1000, ''], ['Estadísticas', 90, 'días de historial'], ['Personas en el equipo', 3, ''], ['Canales, campañas y UTM', true, ''], ['Diseño propio, SEO y sin nuestra marca', true, '']] },
+    agency: { name: 'Agencia', who: 'Para llevar a todos tus clientes desde una cuenta.', price: '[ pendiente ]', per: 'precio por decidir · hasta 10 clientes',
+      rows: [['Páginas de enlaces', 25, 'por cliente'], ['Enlaces cortos activos', 10000, ''], ['Estadísticas', 90, 'días de historial'], ['Personas en el equipo', 15, 'por cliente'], ['Canales, campañas y UTM', true, ''], ['Diseño propio, SEO y sin nuestra marca', true, '']] },
+  };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+  const tween = (ms, fn) => {
+    if (calm) return fn(1);
+    const t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / ms); fn(1 - Math.pow(1 - k, 4)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const swap = (el, text, big) => {
+    if (el.textContent === text) return;
+    el.textContent = text;
+    if (!calm) el.animate([{ opacity: 0, transform: `translateY(${big ? 60 : 10}%)` }, { opacity: 1, transform: 'none' }], { duration: big ? 650 : 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  };
+  const grid = root.querySelector('#plan-grid');
+  grid.innerHTML = PLANS.pro.rows.map(([label]) => `<div><dt>${label}</dt><dd><span></span><small></small></dd></div>`).join('');
+  const cells = [...grid.children], now = cells.map(() => 0);
+  let run = 0;
+
+  const show = (key, intro) => {
+    const plan = PLANS[key], id = ++run;
+    root.dataset.plan = key;
+    root.querySelectorAll('.seg [data-plan]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plan === key)));
+    swap(root.querySelector('#plan-name'), plan.name, true);
+    swap(root.querySelector('#plan-for'), plan.who);
+    swap(root.querySelector('#plan-price'), plan.price);
+    swap(root.querySelector('#plan-per'), plan.per);
+    plan.rows.forEach(([, value, note], i) => {
+      const cell = cells[i], num = cell.querySelector('span');
+      swap(cell.querySelector('small'), note);
+      cell.classList.toggle('yes', value === true); cell.classList.toggle('no', value === false);
+      if (typeof value !== 'number') return swap(num, value ? 'Sí' : 'No');
+      const from = intro ? 0 : now[i];
+      tween(900, (k) => { if (id !== run) return; now[i] = from + (value - from) * k; num.textContent = fmt(Math.round(now[i])); });
+    });
+  };
+  root.querySelector('.seg').addEventListener('click', (e) => { const b = e.target.closest('[data-plan]'); if (b) show(b.dataset.plan); });
+  root.querySelector('.plans-cta').addEventListener('click', (e) => {
+    e.preventDefault();
+    const email = document.querySelector('.end .form input[type=email]');
+    email.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    email.focus({ preventScroll: true });
+  });
+  show('pro');
+  // La primera vez que se ve, las cifras cuentan desde cero.
+  new IntersectionObserver((entries, io) => { if (entries[0].isIntersecting) { io.disconnect(); show(root.dataset.plan, true); } }, { threshold: 0.3 }).observe(root);
+})();
+</script>
+<script>
+// Un enlace, muchos destinos: al elegir campaña, el destino cambia a la vez en los tres sitios donde está publicado.
+(() => {
+  const root = document.querySelector('#swap');
+  if (!root) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const outs = [...root.querySelectorAll('.swap-rows em')];
+  root.querySelector('.seg').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-to]');
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    root.querySelectorAll('[data-to]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    outs.forEach((em, i) => {
+      if (calm) { em.textContent = b.dataset.to; return; }
+      // El destino viejo sale hacia arriba y el nuevo entra desde abajo, una fila detrás de otra.
+      const out = em.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-60%)' }], { duration: 220, delay: i * 90, easing: 'ease-in', fill: 'forwards' });
+      out.onfinish = () => {
+        em.textContent = b.dataset.to;
+        out.cancel();
+        em.animate([{ opacity: 0, transform: 'translateY(60%)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      };
+    });
+  });
+})();
+</script>
+<script type="x-shader/x-vertex" id="water-vs">
+attribute vec2 p;
+varying vec2 vUv;
+void main() { vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }
+</script>
+<script type="x-shader/x-fragment" id="water-fs">
+// Fondo de «Para quién»: las tres fotos en dos tintas, con la superficie comportándose como agua.
+//  · uVel: velocidad del scroll (de -1 a 1). Cuanto más rápido, más alta la ola; al parar, se calma.
+//  · uRip: las últimas ondas que ha dejado el puntero (x, y, instante en que nacieron). Cada una es un anillo que crece.
+//  · uMouse / uHover: dónde está el puntero y si está encima; bajo él la imagen se abomba como una gota.
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D t0, t1, t2;
+uniform float uP;      // qué foto se ve: 0, 1 o 2, con decimales durante el cambio
+uniform float uTime, uVel, uZoom, uHover;
+uniform vec2 uRes, uImg, uMouse;
+uniform vec3 uRip[8];
+
+const vec3 INK = vec3(0.059, 0.180, 0.129);
+const vec3 MINT = vec3(0.678, 0.922, 0.820);
+
+// Encaja la foto cubriendo todo el lienzo, como object-fit: cover.
+vec2 cover(vec2 uv) {
+  float rs = uRes.x / uRes.y, ri = uImg.x / uImg.y;
+  vec2 s = rs > ri ? vec2(1.0, ri / rs) : vec2(rs / ri, 1.0);
+  return (uv - 0.5) * s / uZoom + 0.5;
+}
+// Dos tintas: verde oscuro en las sombras, menta en las luces.
+vec3 duo(vec3 c, float light) {
+  float g = dot(c, vec3(0.299, 0.587, 0.114));
+  g = clamp((g - 0.5) * 1.15 + 0.5 + light, 0.0, 1.0) * 0.85;
+  return (1.0 - (1.0 - g) * (1.0 - INK)) * MINT;
+}
+void main() {
+  vec2 uv = vUv;
+  float asp = uRes.x / uRes.y;
+  vec2 pa = vec2(uv.x * asp, uv.y);          // coordenadas sin deformar, para que los anillos sean redondos
+  float v = abs(uVel);
+
+  // 1. Oleaje del scroll: tres trenes de ondas cruzados, con un mínimo para que respire.
+  float w1 = sin(uv.y * 46.0 + uTime * 2.2 + uv.x * 11.0);
+  float w2 = cos(uv.x * 38.0 - uTime * 1.7 + uv.y * 17.0);
+  float w3 = sin((uv.x + uv.y) * 64.0 + uTime * 3.1);
+  float amp = 0.0008 + v * 0.011;          // ondas finas: la foto tiembla como bajo el agua, sin estirarse
+  vec2 d = vec2(w1 + 0.5 * w3, w2 + 0.5 * w3) * amp;
+  float light = pow(max(0.0, w1 * w2), 2.0) * v * 0.18;   // un brillo leve en las crestas, solo con movimiento
+
+  // 2. Ondas del puntero: cada una es un anillo que se abre y se apaga en un par de segundos.
+  vec2 push = vec2(0.0);
+  float rings = 0.0;
+  for (int i = 0; i < 8; i++) {
+    float age = uTime - uRip[i].z;
+    if (age < 0.0 || age > 2.6) continue;
+    vec2 dv = pa - vec2(uRip[i].x * asp, uRip[i].y);
+    float ring = length(dv) - age * 0.42;
+    float band = exp(-ring * ring * 220.0) * exp(-age * 1.4);
+    push += normalize(dv + 1e-5) * band * sin(ring * 60.0);
+    rings += band;
+  }
+  d += vec2(push.x / asp, push.y) * 0.024;  // el anillo refracta la foto a su paso: es la propia imagen la que ondula
+  light += rings * 0.10;
+
+  // 3. Bajo el puntero: una gota que hace de lente sobre la foto.
+  vec2 mv = pa - vec2(uMouse.x * asp, uMouse.y);
+  float lens = exp(-dot(mv, mv) * 16.0) * uHover;
+  d -= vec2(mv.x / asp, mv.y) * lens * 0.14;
+  light += lens * 0.03;
+
+  vec2 q = cover(uv + d);
+  vec3 c0 = duo(texture2D(t0, q).rgb, light);
+  vec3 c1 = duo(texture2D(t1, q).rgb, light);
+  vec3 c2 = duo(texture2D(t2, q).rgb, light);
+  // Cambio de foto: una ola que sube desde abajo, con el borde ondulado.
+  float edge = sin(uv.x * 9.0 + uTime * 1.5) * 0.025 + sin(uv.x * 23.0 - uTime * 2.3) * 0.012;
+  float a = clamp(uP, 0.0, 1.0) * 1.2 - 0.1, b = clamp(uP - 1.0, 0.0, 1.0) * 1.2 - 0.1;
+  vec3 col = mix(c0, c1, 1.0 - smoothstep(a - 0.03, a + 0.03, uv.y + edge));
+  col = mix(col, c2, 1.0 - smoothstep(b - 0.03, b + 0.03, uv.y + edge));
+  gl_FragColor = vec4(col, 1.0);
+}
+</script>
+<script>
+// Efectos de scroll del boceto. Sin librerías o con «reducir movimiento», la página queda estática y completa.
+(() => {
+  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText) gsap.registerPlugin(SplitText);
+  document.documentElement.classList.add('fx');
+  document.documentElement.style.scrollBehavior = 'auto';
+  const ease = 'expo.out';
+
+  // Scroll con inercia, sincronizado con ScrollTrigger.
+  if (window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    // Sin scroll mientras está la pantalla de carga.
+    if (window.__pre) { lenis.stop(); window.__pre.then(() => lenis.start()); }
+    document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+      const target = a.getAttribute('href').length > 1 && document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); lenis.scrollTo(target); }
+    }));
+  }
+
+  const start = () => {
+    // Barra de progreso de lectura.
+    gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+    // Entrada: la retícula se dibuja, la marca sube letra a letra, aparece la navegación.
+    gsap.from('.lines i', { scaleY: 0, transformOrigin: '50% 0', duration: 1.4, ease, stagger: 0.05 });
+    const head = document.querySelector('header .word');
+    if (window.SplitText) {
+      const chars = new SplitText(head, { type: 'chars' }).chars;
+      gsap.from(chars, { yPercent: 105, duration: 1.3, ease, stagger: 0.07, delay: 0.1 });
+      // Las letras de la marca se apartan al pasar el puntero cerca, como teclas.
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const push = chars.map((c) => gsap.quickTo(c, 'y', { duration: 0.6, ease: 'power3.out' }));
+        head.parentElement.addEventListener('pointermove', (e) => chars.forEach((c, i) => {
+          const r = c.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2));
+          push[i](-Math.max(0, 1 - d / (r.width * 1.4)) * r.height * 0.09);
+        }));
+        head.parentElement.addEventListener('pointerleave', () => push.forEach((f) => f(0)));
+      }
+    }
+    gsap.from('.nav > *:not(.mark), .nav-cta', { autoAlpha: 0, y: -8, duration: 0.8, ease: 'power2.out', stagger: 0.05, delay: 0.7 });
+    // Al bajar, la marca gigante se encoge hacia la esquina hasta convertirse en el logo de la barra.
+    {
+      const mark = document.querySelector('.nav .mark'), bar = document.querySelector('.nav'), glass = document.querySelector('.nav-glass');
+      let from, to, range;
+      const measure = () => {
+        gsap.set(head, { x: 0, y: 0, scale: 1 });
+        const y0 = scrollY;
+        from = head.getBoundingClientRect(); to = mark.getBoundingClientRect();
+        to = { left: to.left, top: to.top - gsap.getProperty(bar, 'y'), width: to.width }; // la barra puede estar escondida arriba
+        from = { left: from.left, top: from.top + y0, width: from.width };
+        range = Math.max(1, head.parentElement.offsetHeight - 80);
+        place();
+      };
+      const place = () => {
+        const k = gsap.utils.clamp(0, 1, scrollY / range), e = 1 - Math.pow(1 - k, 2);
+        // «y» compensa el scroll para que la marca no se vaya con la página.
+        gsap.set(head, { x: (to.left - from.left) * e, y: scrollY + (to.top - from.top) * e, scale: 1 + (to.width / from.width - 1) * e, autoAlpha: k < 1 ? 1 : 0 });
+        bar.classList.toggle('has-mark', k >= 1);
+        glass.classList.toggle('on', scrollY > 12); // arriba del todo no hay nada que desenfocar
+      };
+      ScrollTrigger.create({ start: 0, end: 'max', onUpdate: place, onRefresh: measure });
+      addEventListener('resize', measure);
+      measure();
+    }
+
+    // Barra: se esconde al bajar y vuelve al subir; marca la sección que se está viendo.
+    const nav = document.querySelector('.nav');
+    let navHold = false, navShown = true;
+    const navShow = (on) => { if (on === navShown) return; navShown = on; gsap.to([nav, '.nav-cta', '.nav-glass'], { y: on ? 0 : -80, duration: 0.5, ease: 'power3.out', overwrite: true }); };
+    ScrollTrigger.create({
+      start: 0, end: 'max',
+      onUpdate: (self) => navShow(!navHold && (self.direction < 0 || self.scroll() < innerHeight)),
+    });
+    nav.querySelectorAll('.opt').forEach((a) => {
+      const sec = document.querySelector(a.getAttribute('href'));
+      if (sec) ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', refreshPriority: -1, toggleClass: { targets: a, className: 'is-on' } });
+    });
+    document.querySelector('.nav-cta').addEventListener('click', (e) => {
+      e.preventDefault();
+      const email = document.querySelector('.hero .form input[type=email]');
+      email.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      email.focus({ preventScroll: true });
+    });
+
+    // Fijados (solo en pantallas anchas y con alto suficiente).
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 900px) and (min-height: 440px)', () => {
+      // Para quién: creadores, marcas y agencias, de uno en uno.
+      const sec = document.querySelector('#para-quien');
+      sec.classList.add('pin-on');
+      const slides = gsap.utils.toArray('#para-quien .rows li');
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '#para-quien', start: 'top top', end: '+=' + slides.length * 90 + '%', pin: true, scrub: 0.6, onToggle: (self) => { navHold = self.isActive; if (navHold) navShow(false); } } });
+      slides.forEach((li, i) => {
+        if (i) tl.fromTo(li, { yPercent: 100 }, { yPercent: 0, ease: 'power2.inOut', duration: 1 }, i - 0.5);
+        if (i < slides.length - 1) tl.to(li, { yPercent: -100, ease: 'power2.inOut', duration: 1 }, i + 0.5);
+      });
+      tl.to({}, { duration: 0.5 });
+      const layers = gsap.utils.toArray('#para-quien .quien-bgs .qb'), bgs = gsap.utils.toArray('#para-quien .quien-bgs img');
+      layers.forEach((el, i) => { if (i) tl.fromTo(el, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', ease: 'power2.inOut', duration: 1 }, i - 0.5); });
+      tl.fromTo(bgs, { scale: 1.16 }, { scale: 1, ease: 'none', duration: tl.duration() }, 0);
+
+      // Agua: las fotos se pintan en un lienzo WebGL (sin librería: es un solo plano con un sombreador) que las
+      // ondula según la velocidad del scroll y el puntero. Si no hay WebGL, se quedan las capas de imagen de arriba.
+      let stopWater = () => {};
+      try {
+        const host = sec.querySelector('.quien-bgs');
+        const canvas = document.createElement('canvas');
+        const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+        if (!gl) throw new Error('sin WebGL');
+        const shader = (type, id) => {
+          const o = gl.createShader(type);
+          gl.shaderSource(o, document.querySelector(id).textContent); gl.compileShader(o);
+          if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
+          return o;
+        };
+        const prog = gl.createProgram();
+        gl.attachShader(prog, shader(gl.VERTEX_SHADER, '#water-vs')); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, '#water-fs'));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+        gl.useProgram(prog);
+        // Un único triángulo que cubre toda la pantalla.
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const at = gl.getAttribLocation(prog, 'p');
+        gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+        const U = (name) => gl.getUniformLocation(prog, name);
+        const u = { p: U('uP'), time: U('uTime'), vel: U('uVel'), zoom: U('uZoom'), hover: U('uHover'), res: U('uRes'), img: U('uImg'), mouse: U('uMouse'), rip: U('uRip[0]') };
+        gl.uniform2f(u.img, 1920, 1080);
+
+        const resize = () => {
+          const k = Math.min(devicePixelRatio, 1.5), w = Math.round(host.clientWidth * k), h = Math.round(host.clientHeight * k);
+          if (!w || !h) return;
+          canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); gl.uniform2f(u.res, w, h);
+        };
+        // El estado de la secuencia (qué foto y cuánto acercamiento) va en la misma línea de tiempo que las diapositivas.
+        const state = { p: 0, z: 1.16 };
+        slides.forEach((_, i) => { if (i) tl.fromTo(state, { p: i - 1 }, { p: i, ease: 'power2.inOut', duration: 1, immediateRender: false }, i - 0.5); });
+        tl.fromTo(state, { z: 1.16 }, { z: 1, ease: 'none', duration: tl.duration() }, 0);
+
+        let ready = 0;
+        bgs.forEach((img, i) => {
+          const im = new Image();
+          im.onload = () => {
+            gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+            for (const [k, val] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, val);
+            gl.uniform1i(U('t' + i), i);
+            if (++ready === bgs.length) { host.prepend(canvas); host.classList.add('gl'); resize(); }
+          };
+          im.src = img.currentSrc || img.src;
+        });
+
+        // Scroll: getVelocity() da píxeles por segundo; se normaliza a -1…1.
+        let vel = 0, target = 0, now = 0;
+        const speed = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => { target = gsap.utils.clamp(-1, 1, self.getVelocity() / 2600); } });
+
+        // Puntero: deja una onda cada pocos centímetros de recorrido, y otra más fuerte al hacer clic.
+        const rip = new Float32Array(24).fill(-99);   // 8 ondas × (x, y, instante)
+        let slot = 0, mx = 0.5, my = 0.5, lastX = -1, lastY = -1, hover = 0, over = false;
+        const drop = () => { rip.set([mx, my, now], slot * 3); slot = (slot + 1) % 8; lastX = mx; lastY = my; };
+        const move = (e) => {
+          const r = host.getBoundingClientRect();
+          mx = (e.clientX - r.left) / r.width; my = 1 - (e.clientY - r.top) / r.height;
+          over = true;
+          if (Math.hypot((mx - lastX) * (r.width / r.height), my - lastY) > 0.09) drop();
+        };
+        const leave = () => { over = false; };
+        sec.addEventListener('pointermove', move); sec.addEventListener('pointerleave', leave); sec.addEventListener('pointerdown', drop);
+
+        const tick = (time) => {
+          now = time;
+          if (ready < bgs.length) return;
+          const r = sec.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > innerHeight) return;      // fuera de pantalla no se pinta
+          target *= 0.9;                                         // sin scroll, el objetivo cae a cero…
+          vel += (target - vel) * 0.06;                          // …y la ola lo sigue con retraso: se calma poco a poco
+          hover += ((over ? 1 : 0) - hover) * 0.08;
+          gl.uniform1f(u.vel, vel); gl.uniform1f(u.time, time); gl.uniform1f(u.p, state.p); gl.uniform1f(u.zoom, state.z);
+          gl.uniform1f(u.hover, hover); gl.uniform2f(u.mouse, mx, my); gl.uniform3fv(u.rip, rip);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+        gsap.ticker.add(tick);
+        addEventListener('resize', resize);
+        stopWater = () => {
+          gsap.ticker.remove(tick); removeEventListener('resize', resize); speed.kill();
+          sec.removeEventListener('pointermove', move); sec.removeEventListener('pointerleave', leave); sec.removeEventListener('pointerdown', drop);
+          host.classList.remove('gl'); canvas.remove(); gl.getExtension('WEBGL_lose_context')?.loseContext();
+        };
+      } catch (err) { console.info('Agua desactivada:', err.message); }
+      return () => { stopWater(); sec.classList.remove('pin-on'); gsap.set([...slides, ...bgs, ...layers], { clearProps: 'all' }); };
+    });
+
+    if (window.SplitText) {
+      // Titular de la cabecera, titulares medianos y el enlace: cada línea sale de detrás de su máscara.
+      document.querySelectorAll('h1, .big, .url, .lead').forEach((el) => {
+        if (el.closest('.pin-on .rows')) return;
+        // autoSplit vuelve a partir las líneas si cambia el ancho (al fijar una sección o al girar el móvil).
+        let shown = false;
+        new SplitText(el, {
+          type: 'lines', mask: 'lines', linesClass: 'ln', autoSplit: true,
+          onSplit: (self) => shown ? null : gsap.from(self.lines, {
+            yPercent: 110, duration: 1.1, ease, stagger: 0.09,
+            delay: el.closest('.hero') ? 0.5 : 0,
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true, onEnter: () => { shown = true; } },
+          }),
+        });
+      });
+      // Titulares gigantes: letra a letra, subiendo y enderezándose.
+      document.querySelectorAll('main .huge').forEach((el) => {
+        const split = new SplitText(el, { type: 'words,chars', mask: 'words', charsClass: 'ch' });
+        gsap.from(split.chars, {
+          yPercent: 115, rotate: 8, transformOrigin: '0 100%', duration: 1, ease, stagger: { each: 0.022, from: 'start' },
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        });
+      });
+      // Frases: las palabras se van encendiendo al ritmo del scroll, como si se leyeran.
+      document.querySelectorAll('main .say').forEach((el) => {
+        const words = new SplitText(el, { type: 'words' }).words;
+        gsap.fromTo(words, { opacity: 0.16 }, {
+          opacity: 1, ease: 'none', stagger: 0.06,
+          scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 45%', scrub: 0.4 },
+        });
+      });
+    }
+
+    // Los titulares gigantes y el enlace se desplazan de lado mientras pasan.
+    gsap.utils.toArray('main .huge').forEach((el, i) => {
+      gsap.fromTo(el, { x: i % 2 ? '-5vw' : '7vw' }, { x: i % 2 ? '3vw' : '-4vw', ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+    });
+
+    // «Se abre en Safari» se descubre de izquierda a derecha con el scroll.
+    gsap.fromTo('#navegador .huge em', { clipPath: 'inset(0 100% -10% 0)' }, {
+      clipPath: 'inset(0 0% -10% 0)', ease: 'none',
+      scrollTrigger: { trigger: '#navegador .huge', start: 'top 70%', end: 'top 25%', scrub: 0.4 },
+    });
+
+    // Cintas: corren solas; el scroll las acelera y, al subir, les da la vuelta.
+    const bands = gsap.utils.toArray('.marquee-track').map((track, i) =>
+      gsap.fromTo(track, { xPercent: i % 2 ? -25 : 0 }, { xPercent: i % 2 ? 0 : -25, duration: 22, ease: 'none', repeat: -1 }).totalTime(22 * 500));
+    // El texto grande se inclina con la velocidad del scroll y vuelve a su sitio al parar.
+    const lean = gsap.quickTo('main .huge, .marquee-track', 'skewX', { duration: 0.5, ease: 'power3.out' });
+    let settle;
+    ScrollTrigger.create({
+      start: 0, end: 'max',
+      onUpdate: (self) => {
+        const v = self.getVelocity();
+        lean(gsap.utils.clamp(-9, 9, v / -350));
+        bands.forEach((t) => gsap.to(t, { timeScale: (v < 0 ? -1 : 1) * (1 + Math.min(6, Math.abs(v) / 500)), duration: 0.3, overwrite: true }));
+        clearTimeout(settle);
+        settle = setTimeout(() => { lean(0); bands.forEach((t) => gsap.to(t, { timeScale: t.timeScale() < 0 ? -1 : 1, duration: 0.8, overwrite: true })); }, 140);
+      },
+    });
+
+    // Las líneas del fondo se deslizan de lado a medida que se baja.
+    gsap.to('.lines', { xPercent: -5, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.6 } });
+
+    // Los paneles se inclinan un poco hacia el puntero.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      gsap.utils.toArray('.demo, .plans-card').forEach((el) => {
+        gsap.set(el, { transformPerspective: 1600 });
+        const rx = gsap.quickTo(el, 'rotationX', { duration: 0.7, ease: 'power3.out' }), ry = gsap.quickTo(el, 'rotationY', { duration: 0.7, ease: 'power3.out' });
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          ry(((e.clientX - r.left) / r.width - 0.5) * 3); rx(((e.clientY - r.top) / r.height - 0.5) * -3);
+        });
+        el.addEventListener('pointerleave', () => { rx(0); ry(0); });
+      });
+    }
+
+    // Capturas: se descubren de arriba abajo y se asientan.
+    gsap.utils.toArray('.shot img').forEach((img) => {
+      gsap.fromTo(img, { clipPath: 'inset(0 0 100% 0)', scale: 1.08 }, {
+        clipPath: 'inset(0 0 0% 0)', scale: 1, ease: 'none', transformOrigin: '50% 0',
+        scrollTrigger: { trigger: img, start: 'top 92%', end: 'top 30%', scrub: 0.5 },
+      });
+    });
+
+    // Filas, listas y tabla: entran en cascada.
+    ['.form > *', '.demo', '.plans-card', '.swap-pick', '.swap-rows li', '.vs li', '.vs h3', '.table tbody tr', '.faq details', '.steps li', '.lbl', '.shot figcaption', '.ph'].forEach((sel) => {
+      ScrollTrigger.batch(sel, {
+        start: 'top 92%', once: true,
+        onEnter: (els) => gsap.from(els, { autoAlpha: 0, y: 24, duration: 0.9, ease: 'power3.out', stagger: 0.07, overwrite: true }),
+      });
+    });
+
+    // Cursor propio, solo con ratón.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const cur = document.querySelector('.cur'), box = cur.querySelector('.cur-box'), tag = cur.querySelector('.cur-tag');
+      const SIZE = 34;
+      gsap.set(box, { xPercent: -50, yPercent: -50, width: SIZE, height: SIZE });
+      const to = (el, d) => [gsap.quickTo(el, 'x', { duration: d, ease: 'power3' }), gsap.quickTo(el, 'y', { duration: d, ease: 'power3' })];
+      const dot = to(cur.querySelector('.cur-dot'), 0.08), frame = to(box, 0.45), label = to(tag, 0.3);
+      let on = false, px = 0, py = 0, state = '';
+      const update = () => {
+        const t = document.elementFromPoint(px, py);
+        const button = t?.closest('.btn, .nav-cta, .seg button, .demo-acts button, .demo-acts a');
+        const link = !button && t?.closest('a, button, summary');
+        const text = t?.closest('input, select, textarea');
+        const shot = !button && !link && t?.closest('[data-cur]');
+        dot[0](px); dot[1](py); label[0](px); label[1](py);
+        if (button) {
+          // Sobre un botón el cursor se funde con él: se encoge hasta desaparecer en el punto de entrada, de donde
+          // nace el relleno, y el botón se deja arrastrar un poco por el puntero.
+          const r = button.getBoundingClientRect();
+          const ox = gsap.getProperty(button, 'x'), oy = gsap.getProperty(button, 'y');
+          const cx = r.left - ox + r.width / 2, cy = r.top - oy + r.height / 2;
+          button.style.setProperty('--mx', px - r.left + 'px');
+          button.style.setProperty('--my', py - r.top + 'px');
+          if (!button.closest('.seg')) gsap.to(button, { x: (px - cx) * 0.06, y: (py - cy) * 0.3, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+          frame[0](px); frame[1](py);
+          if (state !== button) gsap.to(box, { width: SIZE, height: SIZE, rotate: 0, scale: 0, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+        } else {
+          frame[0](px); frame[1](py);
+          const next = link ? 'link' : shot ? 'shot' : '';
+          if (state !== next) gsap.to(box, { width: SIZE, height: SIZE, scale: link ? 1.7 : shot ? 0.5 : 1, rotate: link ? 45 : 0, duration: 0.4, ease: 'expo.out', overwrite: 'auto' });
+        }
+        if (state && state !== button && state.nodeType) gsap.to(state, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' });
+        state = button || (link ? 'link' : shot ? 'shot' : '');
+        cur.classList.toggle('is-merge', !!button);
+        cur.classList.toggle('is-link', !!link);
+        cur.classList.toggle('is-text', !!text);
+        cur.classList.toggle('has-tag', !!shot);
+        if (shot) tag.textContent = shot.dataset.cur;
+      };
+      addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        px = e.clientX; py = e.clientY;
+        if (!on) { on = true; document.documentElement.classList.add('cur-on'); gsap.set('.cur i, .cur-tag', { x: px, y: py }); }
+        update();
+      }, { passive: true });
+      // Al hacer scroll el puntero no se mueve, pero lo que hay debajo sí.
+      addEventListener('scroll', () => on && update(), { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => cur.style.visibility = 'hidden');
+      document.documentElement.addEventListener('pointerenter', () => cur.style.visibility = '');
+      addEventListener('pointerdown', () => gsap.fromTo(box, { opacity: 0.4 }, { opacity: 1, duration: 0.4 }));
+    }
+
+    // Cierre: la marca sube desde abajo al llegar al final.
+    gsap.from('.end .word', { yPercent: 70, ease: 'none', scrollTrigger: { start: () => ScrollTrigger.maxScroll(window) - innerHeight * 0.6, end: 'max', scrub: 0.4, refreshPriority: -2 } });
+
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+  };
+  // Las líneas se parten bien solo con la tipografía ya cargada.
+  Promise.all([document.fonts?.ready ?? Promise.resolve(), window.__pre ?? Promise.resolve()]).then(start);
+})();
+</script>
+</body>
+</html>

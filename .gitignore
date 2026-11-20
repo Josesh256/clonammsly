@@ -1,0 +1,4 @@
+# Descarga original del sitio (incluye cookie de sesión del túnel) — no subir
+raw/
+*.bak
+.DS_Store
